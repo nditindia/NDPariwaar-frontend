@@ -1,0 +1,20 @@
+Full Name--* first last
+Goutra --*
+Profession  --*
+Native Place--*
+IKAI--*
+City--*
+District--*
+State--*
+Phone number (optional visibility toggle)
+Email--*
+Short bio 
+Skills
+Business Name
+Business Type
+Address-
+Services offered
+Facebook
+Instagram
+LinkedIn
+Personal Website
