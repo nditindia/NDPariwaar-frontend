@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Hind:wght@300;400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Hind', sans-serif;
+  background-color: #fdf6ec;
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-devanagari {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+}
