@@ -31,8 +31,8 @@ const MOCK_EVENTS = [
 ];
 
 const MOCK_BUSINESSES = [
-  { id: 1, name: "Sharma Medical Centre", owner: "Dr. Rajesh Sharma", category: "Healthcare", city: "Jabalpur", phone: "+91 9876543210" },
-  { id: 2, name: "Mishra Law Associates",  owner: "Adv. Priya Mishra", category: "Legal",      city: "Bhopal",   phone: "+91 9876543211" },
+  { id: 1, name: "Techrobbers", owner: "Mr. Raghav Billore", category: "IT/Software", city: "Indore", phone: "+91 9876543210" },
+  { id: 2, name: "Careermulya",  owner: "Mr. Rohit Bhutt", category: "Carrer Guidence",      city: "Indore",   phone: "+91 9876543211" },
   { id: 3, name: "Pandey IT Solutions",    owner: "Vivek Pandey",      category: "Technology", city: "Indore",   phone: "+91 9876543212" },
   { id: 4, name: "Trivedi Jewellers",      owner: "Suresh Trivedi",    category: "Retail",     city: "Ujjain",   phone: "+91 9876543213" },
 ];

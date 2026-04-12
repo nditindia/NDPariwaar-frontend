@@ -1,0 +1,72 @@
+[
+  { "id": 1, "name": "Business Owner" },
+  { "id": 2, "name": "Entrepreneur" },
+  { "id": 3, "name": "Shop Owner" },
+  { "id": 4, "name": "Trader" },
+  { "id": 5, "name": "Manufacturer" },
+  { "id": 6, "name": "Real Estate Agent" },
+
+  { "id": 7, "name": "Doctor" },
+  { "id": 8, "name": "Dentist" },
+  { "id": 9, "name": "Pharmacist" },
+  { "id": 10, "name": "Nurse" },
+  { "id": 11, "name": "Lab Technician" },
+  { "id": 12, "name": "Physiotherapist" },
+
+  { "id": 13, "name": "Teacher (School)" },
+  { "id": 14, "name": "Professor" },
+  { "id": 15, "name": "Government School Teacher" },
+  { "id": 16, "name": "College Lecturer" },
+  { "id": 17, "name": "Principal" },
+
+  { "id": 18, "name": "IAS Officer" },
+  { "id": 19, "name": "IPS Officer" },
+  { "id": 20, "name": "IFS Officer" },
+
+  { "id": 21, "name": "Police Officer" },
+  { "id": 22, "name": "Army Personnel" },
+  { "id": 23, "name": "Navy Personnel" },
+  { "id": 24, "name": "Air Force Personnel" },
+
+  { "id": 25, "name": "Government Clerk" },
+  { "id": 26, "name": "Revenue Officer" },
+  { "id": 27, "name": "Municipal Officer" },
+  { "id": 28, "name": "Government Employee" },
+
+  { "id": 29, "name": "Lawyer" },
+  { "id": 30, "name": "Judge" },
+  { "id": 31, "name": "Notary" },
+
+  { "id": 32, "name": "Software Engineer" },
+  { "id": 33, "name": "Journalist" },
+
+  { "id": 34, "name": "Farmer" },
+  { "id": 35, "name": "Dairy Farmer" },
+
+  { "id": 36, "name": "Electrician" },
+  { "id": 37, "name": "Plumber" },
+  { "id": 38, "name": "Carpenter" },
+  { "id": 39, "name": "Mechanic" },
+  { "id": 40, "name": "Welder" },
+
+  { "id": 41, "name": "Accountant" },
+  { "id": 42, "name": "Chartered Accountant" },
+  { "id": 43, "name": "Banker" },
+
+  { "id": 44, "name": "Driver" },
+  { "id": 45, "name": "Pilot" },
+  { "id": 46, "name": "Hotel Manager" },
+  { "id": 47, "name": "Chef" },
+
+  { "id": 48, "name": "Photographer" },
+  { "id": 49, "name": "Content Creator" },
+  { "id": 50, "name": "Writer" },
+
+  { "id": 51, "name": "Social Worker" },
+  { "id": 52, "name": "NGO Worker" },
+
+  { "id": 53, "name": "Student" },
+  { "id": 54, "name": "Homemaker" },
+  { "id": 55, "name": "Retired" },
+  { "id": 56, "name": "Politician" }
+]

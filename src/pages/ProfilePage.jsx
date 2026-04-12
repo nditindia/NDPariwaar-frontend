@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { useAuth } from "../hooks/useAuth";
 import api from "../utils/apiClient";
 import { MEMBER_ENDPOINTS } from "../config/api";
+import { Pencil } from "lucide-react";
+import Professions from ".././components/Professions.json";
 
 // ── Profile fields ─────────────────────────────────
 const PROFILE_FIELDS = [
@@ -50,20 +52,100 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
+  const mapFormToApi = (formItem, user) => {
+    return {
+      firstName: formItem.firstName,
+      lastName: formItem.lastName,
+      goutra: formItem.goutra || "",
 
+      profileImageUrl: user?.photoUrl || "",
+
+      profession: formItem.profession || "",
+      nativePlace: formItem.nativePlace || "",
+      ikai: formItem.ikai || "",
+
+      city: formItem.city || "",
+      district: formItem.district || "",
+      region: "",
+      postalCode: "",
+
+      state: formItem.state || "",
+      country: "India",
+
+      phone: formItem.phone || "",
+      whatsApp: "",
+      alternatePhone: "",
+
+      email: formItem.email || "",
+
+      address: formItem.address || "",
+      bio: formItem.shortBio || "",              // ✅ FIX
+      skills: formItem.skills || "",
+
+      servicesOffered: formItem.services || "",  // ✅ FIX
+
+      facebookUrl: formItem.facebook || "",
+      twitterUrl: "",
+      linkedInUrl: formItem.linkedin || "",      // ✅ FIX
+      instagramUrl: formItem.instagram || "",    // ✅ FIX
+      personalWebsite: formItem.website || "",   // ✅ FIX
+
+      highestQualification: "",
+      degree: "",
+      specialization: "",
+      universityOrCollege: "",
+      instituteName: "",
+      passingYear: 0,
+      percentage: 0,
+      grade: "",
+
+      businessName: formItem.businessName || "",
+      businessType: formItem.businessType || "",
+
+      avatarUrl: ""
+    };
+  };
   // Prefill
-  useEffect(() => {
-    if (user) {
-      const updated = { ...INITIAL_FORM };
-      PROFILE_FIELDS.forEach(f => {
-        updated[f.id] = user[f.id] || "";
-      });
-      setFormItem(updated);
+  // useEffect(() => {
+  //   if (user) {
+  //     const updated = { ...INITIAL_FORM };
+  //     PROFILE_FIELDS.forEach(f => {
+  //       updated[f.id] = user[f.id] || "";
+  //     });
+  //     setFormItem(updated);
 
-      if (user.photoUrl) setPreview(user.photoUrl);
+  //     if (user.photoUrl) setPreview(user.photoUrl);
+  //   }
+  // }, [user]);
+useEffect(() => {
+  const loadUser = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const res = await api.get(
+        MEMBER_ENDPOINTS.userprofile,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
+
+      setUser(res.data.data);
+      setFormItem(res.data.data);
+     
+
+setPreview(imageUrl);
+      // backup
+      localStorage.setItem("mockUser", JSON.stringify(res.data));
+    } catch (err) {
+      const local = localStorage.getItem("mockUser");
+      if (local) setUser(JSON.parse(local));
     }
-  }, [user]);
+  };
 
+  loadUser();
+}, []);
   // Change
   const handleChange = (e) => {
     const { id, value } = e.target;
@@ -109,18 +191,25 @@ export default function ProfilePage() {
   // Upload photo
   const handlePhotoUpload = async () => {
     const file = fileRef.current?.files?.[0];
-    if (!file || !user?.id) return null;
+    if (!file) return null;
 
     const fd = new FormData();
-    fd.append("photo", file);
+    fd.append("profileimage", file);
+
+    const token = localStorage.getItem("token");
 
     const res = await api.post(
-      MEMBER_ENDPOINTS.uploadPic(user.id),
+      MEMBER_ENDPOINTS.uploadPic,
       fd,
-      { headers: { "Content-Type": "multipart/form-data" } }
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          Authorization: `Bearer ${token}`
+        }
+      }
     );
 
-    return res.data.photoUrl;
+    return res.data?.data?.profileImageUrl || null;
   };
 
   // Submit
@@ -146,9 +235,17 @@ export default function ProfilePage() {
         if (photoUrl) updatedUser.photoUrl = photoUrl;
       }
 
+      const token = localStorage.getItem("token");
+      const payload = mapFormToApi(formItem, user);
+
       const res = await api.post(
-        `${MEMBER_ENDPOINTS.update(user?.id)}?userId=${user?.id}`,
-        formItem
+        MEMBER_ENDPOINTS.updateProfile,
+        payload,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
       );
 
       updatedUser = { ...updatedUser, ...res.data };
@@ -196,20 +293,47 @@ export default function ProfilePage() {
 
         {/* Photo */}
         <div className="bg-white rounded-2xl shadow-md p-6 mb-6 text-center">
-          {preview ? (
-            <img src={preview} className="w-28 h-28 rounded-full mx-auto border-4 border-saffron-300" />
-          ) : (
-            <div className="w-28 h-28 rounded-full bg-gradient-to-br from-saffron-400 to-gold flex items-center justify-center text-white text-3xl mx-auto">
-              {initials}
-            </div>
-          )}
 
-          <input
-            type="file"
-            ref={fileRef}
-            onChange={handleFileChange}
-            className="mt-3"
-          />
+          {/* IMAGE WRAPPER */}
+          <div className="relative w-28 h-28 mx-auto">
+
+            {preview ? (
+              <img
+                src={preview}
+                className="w-28 h-28 rounded-full border-4 border-saffron-300 object-cover"
+              />
+            ) : (
+              <div className="w-28 h-28 rounded-full bg-gradient-to-br from-saffron-400 to-gold flex items-center justify-center text-white text-3xl">
+                {initials}
+              </div>
+            )}
+
+            {/* EDIT ICON */}
+            <button
+              type="button"
+              onClick={() => fileRef.current.click()}
+              className="absolute bottom-0 right-0 bg-white shadow-md p-2 rounded-full border hover:bg-gray-100"
+            >
+              <Pencil size={16} />
+            </button>
+
+            {/* HIDDEN INPUT */}
+            <input
+              type="file"
+              ref={fileRef}
+              onChange={handleFileChange}
+              className="hidden"
+              accept="image/*"
+            />
+          </div>
+
+          {/* UPDATE BUTTON */}
+          <button
+            onClick={handlePhotoUpload}
+            className="mt-4 bg-saffron-500 hover:bg-saffron-600 text-white px-5 py-2 rounded-xl shadow"
+          >
+            Update Profile Image
+          </button>
         </div>
 
         {/* Alerts */}

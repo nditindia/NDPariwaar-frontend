@@ -4,6 +4,7 @@ import { MAHASABHA_ENDPOINTS } from "../config/api";
 const yuvaImge = "/Images/yuvaPrabal.jpg";
 const mahasabha = "/Images/MahasabhaRajeshJi.jpg";
 const mahilaMahasabha ="/Images/mahilaShital.jpg";
+import yuvaData from ".././components/YuvaMember.json";
 // ── Mahasabha card definitions ─────────────────────────────────────────────
 const MAHASABHA_TYPES = [
   {
@@ -58,17 +59,7 @@ const MOCK_TEAMS = {
       { name: "Hemant Upadhyay", city: "Katni" },
     ],
   },
-  yuva: {
-    adhyaksh: [{ name: "Rohit Sharma", city: "Jabalpur", phone: "+91 9222222221" }],
-    upadhyaksh: [{ name: "Amit Mishra", city: "Bhopal", phone: "+91 9222222222" }],
-    mahasachiv: [{ name: "Nikhil Pandey", city: "Indore", phone: "+91 9222222223" }],
-    sachiv: [{ name: "Gaurav Trivedi", city: "Ujjain", phone: "+91 9222222224" }],
-    koshAdhyaksh: [{ name: "Rajan Tiwari", city: "Bhopal", phone: "+91 9222222225" }],
-    karyasamiti: [
-      { name: "Shubham Joshi", city: "Indore" },
-      { name: "Yash Dubey", city: "Jabalpur" },
-    ],
-  },
+  yuva: yuvaData ,
   mahila: {
     adhyaksh: [{ name: "Smt. Sunita Sharma", city: "Jabalpur", phone: "+91 9333333331" }],
     upadhyaksh: [{ name: "Smt. Rekha Mishra", city: "Bhopal", phone: "+91 9333333332" }],

@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import api from "../utils/apiClient";
 import { AUTH_ENDPOINTS } from "../config/api";
+import { jwtDecode } from "jwt-decode";
 
 // ============================================================
 //  MOCK MODE — set to true to run the app without any API
@@ -35,25 +36,49 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   // On mount: restore session
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) { setLoading(false); return; }
+  // useEffect(() => {
+  //   const token = localStorage.getItem("token");
+  //   if (!token) { setLoading(false); return; }
 
-    if (MOCK_MODE) {
-      // Restore mock session from localStorage
-      try {
-        const saved = JSON.parse(localStorage.getItem("mockUser"));
-        if (saved) setUser(saved);
-      } catch (_) {}
-      setLoading(false);
-    } else {
-      api.get(AUTH_ENDPOINTS.me)
-        .then((r) => setUser(r.data))
-        .catch(() => localStorage.removeItem("token"))
-        .finally(() => setLoading(false));
-    }
-  }, []);
+  //   if (MOCK_MODE) {
+  //     // Restore mock session from localStorage
+  //     try {
+  //       const saved = JSON.parse(localStorage.getItem("mockUser"));
+  //       if (saved) setUser(saved);
+  //     } catch (_) {}
+  //     setLoading(false);
+  //   } else {
+  //     api.get(AUTH_ENDPOINTS.me)
+  //       .then((r) => setUser(r.data))
+  //       .catch(() => localStorage.removeItem("token"))
+  //       .finally(() => setLoading(false));
+  //   }
+  // }, []);
 
+useEffect(() => {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    setLoading(false);
+    return;
+  }
+
+  try {
+    const decoded = jwtDecode(token);
+
+    // Example fields from token:
+    // decoded = { id, email, name, role, exp ... }
+
+    setUser(decoded);
+  } catch (err) {
+    console.log("Invalid token");
+
+    localStorage.removeItem("token");
+    setUser(null);
+  } finally {
+    setLoading(false);
+  }
+}, []);
   const login = async (email, password) => {
     if (MOCK_MODE) {
       await new Promise((r) => setTimeout(r, 600)); // simulate network delay

@@ -7,23 +7,23 @@ export const BASE_URL = "http://20.198.123.165/api"; // <-- CHANGE THIS
 
 // Auth
 export const AUTH_ENDPOINTS = {
-  login:   `${BASE_URL}/auth/login`,
-  signup:  `${BASE_URL}/auth/register`,
-  logout:  `${BASE_URL}/auth/logout`,
-  me:      `${BASE_URL}/auth/me`,
+  login: `${BASE_URL}/auth/login`,
+  signup: `${BASE_URL}/auth/register`,
+  logout: `${BASE_URL}/auth/logout`,
+  me: `${BASE_URL}/auth/me`,
 };
 
 // Members / Directory
 export const MEMBER_ENDPOINTS = {
-  list:      `${BASE_URL}/members`,         // GET  ?name=&city=&profession=&page=&pageSize=
-  detail:    (id) => `${BASE_URL}/members/${id}`,  // GET
-  update:    (id) => `${BASE_URL}/members/${id}`,  // PUT
-  uploadPic: (id) => `${BASE_URL}/members/${id}/photo`, // POST multipart
+
+  uploadPic: `${BASE_URL}/profile/uploadimage`, // POST multipart 
+  updateProfile: `${BASE_URL}/profile/updateprofile`,
+  userprofile:`${BASE_URL}/profile/userprofile`
 };
 
 // Mahasabha
 export const MAHASABHA_ENDPOINTS = {
-  list:   `${BASE_URL}/mahasabha`,           // GET  returns all types
+  list: `${BASE_URL}/mahasabha`,           // GET  returns all types
   detail: (type) => `${BASE_URL}/mahasabha/${type}`, // GET  type: mahasabha | yuva | mahila
 };
 

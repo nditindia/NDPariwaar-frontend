@@ -95,32 +95,45 @@ export default function Navbar() {
               ))}
 
               {/* 👤 User Info */}
-              <div className="flex items-center gap-2 ml-3 cursor-pointer"
-                onClick={() => setShowDropdown(!showDropdown)}
-
-              >
-
-                <img
-                  src={currentUserDetails?.profileImage || "https://cdn-icons-png.flaticon.com/512/149/149071.png"}
-                  alt="user"
-                  className="h-9 w-9 rounded-full border-2 border-white object-cover"
-                />
-                {/* <span className="text-cream text-sm font-medium">
-                  {currentUserDetails?.name || "User"}
-                </span> */}
-              </div>
-
-              {/* 🔽 Dropdown */}
-              {showDropdown && (
-                <div className="absolute let-10 right-0 top-14 bg-white  shadow-lg w-20 py-2 z-30">
-                  <button
-                    onClick={handleLogout}
-                    className="w-full px-4 py-2 text-sm hover:bg-gray-100"
-                  >
-                    Logout
-                  </button>
+              <div className="relative inline-block ml-3">
+                {/* User Image */}
+                <div
+                  className="flex items-center gap-2 cursor-pointer"
+                  onClick={() => setShowDropdown(!showDropdown)}
+                >
+                  <img
+                    src={
+                      currentUserDetails?.profileImage ||
+                      "https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                    }
+                    alt="user"
+                    className="h-9 w-9 rounded-full border-2 border-white object-cover"
+                  />
                 </div>
-              )}
+
+                {/* 🔽 Dropdown */}
+                {showDropdown && (
+                  <div className="absolute right-0 top-full mt-[15px] w-48 bg-white rounded-xl shadow-lg border z-50">
+                    {/* User Info */}
+                    <div className="px-4 py-3 border-b">
+                      <p className="text-sm font-semibold text-gray-800">
+                        {currentUserDetails?.firstname}
+                      </p>
+                      <p className="text-xs text-gray-500">
+                        {currentUserDetails?.email}
+                      </p>
+                    </div>
+
+                    {/* Logout */}
+                    <button
+                      onClick={handleLogout}
+                      className="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-gray-100 rounded-b-xl"
+                    >
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
