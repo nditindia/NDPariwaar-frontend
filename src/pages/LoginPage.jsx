@@ -46,7 +46,9 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
-
+  const openForgotPage = () => {
+    navigate("/forgot-password")
+  }
   return (
     <div className="min-h-screen bg-cream flex">
       {/* Left panel — decorative */}
@@ -132,10 +134,16 @@ export default function LoginPage() {
               </div>
             ))}
 
-            <div className="text-right">
-              <a href="#" className="text-sm font-body text-narmada-600 hover:text-narmada-800">
+            <div className="text-right" onClick={openForgotPage}>
+              <Link
+                to="/forgot-password"
+                className="text-sm font-body text-narmada-600 hover:text-narmada-800"
+              >
                 Forgot Password?
-              </a>
+              </Link>
+              {/* <a href="#" className="text-sm font-body text-narmada-600 hover:text-narmada-800">
+                Forgot Password?
+              </a> */}
             </div>
 
             <button

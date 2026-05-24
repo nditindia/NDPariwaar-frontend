@@ -11,6 +11,8 @@ export const AUTH_ENDPOINTS = {
   signup: `${BASE_URL}/auth/register`,
   logout: `${BASE_URL}/auth/logout`,
   me: `${BASE_URL}/auth/me`,
+  forgotPassword :`${BASE_URL}/auth/forgot-password`,
+  resetPassword :`${BASE_URL}/auth/reset-password`
 };
 
 // Members / Directory
@@ -24,6 +26,7 @@ export const MEMBER_ENDPOINTS = {
 // Directory
 export const DIRECTORY_ENDPOINTS = {
     allUsersProfiles: `${BASE_URL}/dashboard/allUserProfiles`, 
+    userInfo:`${BASE_URL}/dashboard/presonalinfo`
 } 
 // Mahasabha
 export const MAHASABHA_ENDPOINTS = {

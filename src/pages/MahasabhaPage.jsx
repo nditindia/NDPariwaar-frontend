@@ -5,6 +5,7 @@ const yuvaImge = "/Images/yuvaPrabal.jpg";
 const mahasabha = "/Images/MahasabhaRajeshJi.jpg";
 const mahilaMahasabha ="/Images/mahilaShital.jpg";
 import yuvaData from ".././components/YuvaMember.json";
+import mahila from ".././components/Mahila.json";
 // ── Mahasabha card definitions ─────────────────────────────────────────────
 const MAHASABHA_TYPES = [
   {
@@ -60,17 +61,7 @@ const MOCK_TEAMS = {
     ],
   },
   yuva: yuvaData ,
-  mahila: {
-    adhyaksh: [{ name: "Smt. Sunita Sharma", city: "Jabalpur", phone: "+91 9333333331" }],
-    upadhyaksh: [{ name: "Smt. Rekha Mishra", city: "Bhopal", phone: "+91 9333333332" }],
-    mahasachiv: [{ name: "Smt. Priya Pandey", city: "Indore", phone: "+91 9333333333" }],
-    sachiv: [{ name: "Smt. Kavita Trivedi", city: "Ujjain", phone: "+91 9333333334" }],
-    koshAdhyaksh: [{ name: "Smt. Asha Tiwari", city: "Bhopal", phone: "+91 9333333335" }],
-    karyasamiti: [
-      { name: "Smt. Neetu Dubey", city: "Rewa" },
-      { name: "Smt. Anita Shastri", city: "Sagar" },
-    ],
-  },
+  mahila:mahila ,
 };
 
 function TeamModal({ type, onClose }) {

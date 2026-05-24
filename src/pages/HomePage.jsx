@@ -1,39 +1,39 @@
 import React, { useState, useEffect } from "react";
 import api from "../utils/apiClient";
 import { EVENT_ENDPOINTS, BUSINESS_ENDPOINTS } from "../config/api";
-
+const bhoomiPujan = "/Images/HomePage/BhoomiPujan.png";
 // ── Mock data — replaced by API when backend is ready ─────────────────────
 const MOCK_EVENTS = [
   {
     id: 1,
-    title: "Narmada Jayanti Mahotsav 2025",
-    date: "2025-02-19",
-    location: "Amarkantak, MP",
+    title: "Samagam Bhumi Pujan",
+    date: "2025-01-05",
+    location: "Indore, MP",
     description: "Grand celebration of Maa Narmada's birth anniversary with cultural programs and puja.",
-    image: "https://images.unsplash.com/photo-1567591370078-a5d0b6f7a4cf?w=800&h=400&fit=crop",
+    image: "/Images/HomePage/BhoomiPujan.png",
   },
   {
     id: 2,
-    title: "Samaj Sammelan 2025",
-    date: "2025-03-15",
+    title: "ND-IT Conference",
+    date: "2025-01-11",
     location: "Jabalpur, MP",
     description: "Annual gathering of Narmadiya Brahmin Samaj members from across the state.",
-    image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&h=400&fit=crop",
+    image: "/Images/HomePage/NDITTeamSamman.JPG",
   },
   {
     id: 3,
-    title: "Yuva Mahasabha Convention",
-    date: "2025-04-10",
-    location: "Bhopal, MP",
+    title: "MukhyaPandal",
+    date: "2025-01-11",
+    location: "Indore, MP",
     description: "Youth wing annual convention with workshops on career and community leadership.",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=400&fit=crop",
+    image: "/Images/HomePage/MukhyaPandal.JPG",
   },
 ];
 
 const MOCK_BUSINESSES = [
   { id: 1, name: "Techrobbers", owner: "Mr. Raghav Billore", category: "IT/Software", city: "Indore", phone: "+91 9876543210" },
   { id: 2, name: "Careermulya",  owner: "Mr. Rohit Bhutt", category: "Carrer Guidence",      city: "Indore",   phone: "+91 9876543211" },
-  { id: 3, name: "Pandey IT Solutions",    owner: "Vivek Pandey",      category: "Technology", city: "Indore",   phone: "+91 9876543212" },
+  { id: 3, name: "IT Solutions",    owner: "Vivek Sharma",      category: "Technology", city: "Indore",   phone: "+91 9876543212" },
   { id: 4, name: "Trivedi Jewellers",      owner: "Suresh Trivedi",    category: "Retail",     city: "Ujjain",   phone: "+91 9876543213" },
 ];
 
@@ -54,7 +54,7 @@ function EventBanner({ events }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
       <div className="absolute bottom-0 left-0 p-6 text-white">
         <span className="text-xs font-body bg-saffron-500 px-3 py-1 rounded-full uppercase tracking-wider">
-          Upcoming Event
+          Event
         </span>
         <h2 className="font-display text-2xl md:text-3xl font-bold mt-2">{ev.title}</h2>
         <p className="font-body text-sm text-white/80 mt-1">
@@ -138,7 +138,7 @@ export default function HomePage() {
         {/* Upcoming Events */}
         <section>
           <h2 className="font-display text-2xl font-bold text-saffron-800 mb-4">
-            🎉 Upcoming Events
+            🎉 Events
           </h2>
           {loadingEv ? (
             <div className="h-72 bg-gray-100 rounded-2xl animate-pulse" />

@@ -8,7 +8,10 @@ const NAV_LINKS = [
   { label: "Home", path: "/" },
   { label: "Directory", path: "/directory" },
   { label: "Mahasabha", path: "/mahasabha" },
+  { label: "Find Jobs", path: "/findJobs" },
+  { label: "Matrimonial", path: "/matrimonial" },
   { label: "My Profile", path: "/profile" },
+
 ];
 
 export default function Navbar() {

@@ -87,12 +87,20 @@ export default function DirectoryPage() {
         m.profession?.toLowerCase().includes(filters.profession.toLowerCase()))
     );
   });
+  const fetchUserFullDetails = async (userID) => {
+    const res = await api.post(
+      DIRECTORY_ENDPOINTS.userInfo,
+      userID
+    );
+    console.log(res);
+    selectedMember(res);
+  }
 
   function MemberCard({ member }) {
     const initials = getInitials(member.fullName);
 
     return (
-      <div onClick={() => setSelectedMember(member)} className="bg-white rounded-xl shadow-md p-5 border border-saffron-100 hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-start gap-4">
+      <div onClick={() =>  fetchUserFullDetails(member.profileUserId)} className="bg-white rounded-xl shadow-md p-5 border border-saffron-100 hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-start gap-4">
         {member.photoUrl ? (
           <img src={member.photoUrl} alt={initials} className="w-14 h-14 rounded-full object-cover flex-shrink-0 border-2 border-saffron-300" />
         ) : (

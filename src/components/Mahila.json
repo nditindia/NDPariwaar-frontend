@@ -1,0 +1,1733 @@
+{
+    "adhyaksh": [
+        {
+            "name": "Mrs. Rina Dongre",
+            "city": "Mandleshwar",
+            "phone": "9926666960"
+        }
+    ],
+    "ashirwadData": [
+        {
+            "name": "Dr. Y.K. Sharma",
+            "city": "Dhamnod",
+            "phone": "9425046190"
+        },
+        {
+            "name": "Dr. Anil Pare",
+            "city": "Indore",
+            "phone": "7999676310"
+        },
+        {
+            "name": "Mr. Balkrishna Dongre",
+            "city": "Mandleshwar",
+            "phone": "9926320684"
+        },
+        {
+            "name": "Mr. Satish Moyade",
+            "city": "Mandleshwar",
+            "phone": "9926644155"
+        },
+        {
+            "name": "Mr. Sushil Billore",
+            "city": "Bhopal",
+            "phone": "9826057201"
+        },
+        {
+            "name": "Mr. Vijay Badole",
+            "city": "Mandleshwar",
+            "phone": "9617822199"
+        },
+        {
+            "name": "Mr. Rajendra Parsai",
+            "city": "Khargone",
+            "phone": "9826078081"
+        },
+        {
+            "name": "Mr. Pramod Pagare",
+            "city": "Itarsi",
+            "phone": "9425044714"
+        },
+        {
+            "name": "Mr. Alok Billore",
+            "city": "Bhopal",
+            "phone": "9826050691"
+        },
+        {
+            "name": "Dr. Madhusudan Barche",
+            "city": "Khargone",
+            "phone": "9425087245"
+        },
+        {
+            "name": "Mr. Govind Guha",
+            "city": "Bhopal",
+            "phone": "9826259997"
+        },
+        {
+            "name": "Mr. Amitabh Upadhyay",
+            "city": "Indore",
+            "phone": "9827031968"
+        },
+        {
+            "name": "Mr. Manoj Sharma",
+            "city": "Ujjain",
+            "phone": "9993550405"
+        },
+        {
+            "name": "Mr. Manoj Joshi",
+            "city": "Kasrawad",
+            "phone": "9893223323"
+        },
+        {
+            "name": "Mr. Sandeep Parashar",
+            "city": "Harda",
+            "phone": "9926420374"
+        },
+        {
+            "name": "Mr. Vijay Patwari",
+            "city": "Indore",
+            "phone": "9425073559"
+        }
+    ],
+    "sanrakshak": [
+        {
+            "name": "Mr. P.C. Sharma",
+            "phone": "9425010011"
+        },
+        {
+            "name": "Mr. Rajesh Dongre",
+            "phone": "9827370933"
+        },
+        {
+            "name": "Mr. Subhash Mahoday",
+            "phone": "9009090480"
+        },
+        {
+            "name": "Mr. Anil Sharma",
+            "phone": "7999043128"
+        },
+        {
+            "name": "Mrs. Kusumlata Sharma",
+            "phone": "8980775159"
+        },
+        {
+            "name": "Mrs. Shakuntala Bhardwaj",
+            "phone": "9340461813"
+        },
+        {
+            "name": "Mrs. Ranjana Bhardwaj",
+            "phone": "9926481892"
+        },
+        {
+            "name": "Mrs. Jaya Parashar",
+            "phone": "8319493880"
+        },
+        {
+            "name": "Mrs. Madhubala Atre",
+            "phone": "9425415934"
+        },
+        {
+            "name": "Mrs. Sunita Shakargaye",
+            "phone": "9425928395"
+        },
+        {
+            "name": "Mrs. Sarita Pare",
+            "phone": "9926550985"
+        }
+    ],
+    "karyakariAdhyaksh": [
+        {
+            "name": "Mrs. Deventri Sharma",
+            "city": "Mumbai",
+            "phone": "9082459369"
+        }
+    ],
+    "margadarshak": [
+        {
+            "name": "Mrs. Durga Sharma",
+            "city": "Dhamnod",
+            "phone": "9425045853"
+        },
+        {
+            "name": "Mrs. Vibha Sharma",
+            "city": "Bhopal",
+            "phone": "9039033381"
+        },
+        {
+            "name": "Dr. Viraj Bhalke",
+            "city": "Khargone",
+            "phone": "9425088008"
+        },
+        {
+            "name": "Mrs. Juhi Bhargav",
+            "city": "Indore",
+            "phone": "9926306911"
+        },
+        {
+            "name": "Mrs. Nilima Parsai",
+            "city": "Khargone",
+            "phone": "9926583893"
+        },
+        {
+            "name": "Mrs. Vandana Kanungo",
+            "city": "Bakanar",
+            "phone": "7697721999"
+        },
+        {
+            "name": "Mrs. Sandhya Kashiv",
+            "city": "Nagpur",
+            "phone": "9405225215"
+        },
+        {
+            "name": "Mrs. Manisha Sharma",
+            "city": "Indore",
+            "phone": "9424584914"
+        },
+        {
+            "name": "Mrs. Usha Parashar",
+            "city": "Jabalpur",
+            "phone": "6260172386"
+        },
+        {
+            "name": "Mrs. Bharati Parashar",
+            "city": "Khandwa",
+            "phone": "9039513966"
+        },
+        {
+            "name": "Mrs. Chhaya Parashar",
+            "city": "Dewas",
+            "phone": "9009527708"
+        },
+        {
+            "name": "Mrs. Bhavna Dongre",
+            "city": "Indore",
+            "phone": "9826313271"
+        },
+        {
+            "name": "Mrs. Sadhana Badole",
+            "city": "Kasrawad",
+            "phone": "9826643734"
+        }
+    ],
+    "paramarshdata": [
+        {
+            "name": "Mrs. Poornima Barche",
+            "city": "Khargone",
+            "phone": "9926023528"
+        },
+        {
+            "name": "Mrs. Manjula Sohni",
+            "city": "Sanavad",
+            "phone": "9425983186"
+        },
+        {
+            "name": "Mrs. Kiran Kashiv",
+            "city": "Harda",
+            "phone": "9753456142"
+        },
+        {
+            "name": "Mrs. Premlata Badole",
+            "city": "Mandleshwar",
+            "phone": "8223032897"
+        },
+        {
+            "name": "Mrs. Asha Mandloi",
+            "city": "Dharampuri",
+            "phone": "9977839867"
+        },
+        {
+            "name": "Mrs. Varsha Badole",
+            "city": "Vadodara",
+            "phone": "9638082286"
+        },
+        {
+            "name": "Mrs. Sudha Joshi",
+            "city": "Harda",
+            "phone": "9753426806"
+        },
+        {
+            "name": "Mrs. Vandana Sohni",
+            "city": "Sendhwa",
+            "phone": "9685920282"
+        },
+        {
+            "name": "Mrs. Sandhya Saad",
+            "city": "Pandhana",
+            "phone": "7694888021"
+        },
+        {
+            "name": "Mrs. Sudha Pagare",
+            "city": "Barwah",
+            "phone": "9131780989"
+        },
+        {
+            "name": "Mrs. Vandana Shakargay",
+            "city": "Ujjain",
+            "phone": "9827077505"
+        },
+        {
+            "name": "Mrs. Krishna Pagare",
+            "city": "Manawar",
+            "phone": "9993272820"
+        },
+        {
+            "name": "Mrs. Sunita Upadhyay",
+            "city": "Barwani",
+            "phone": "9424004598"
+        },
+        {
+            "name": "Mrs. Sudha Shukla",
+            "city": "Dewas",
+            "phone": "7000926313"
+        }
+    ],
+    "varishthUpadhyaksh": [
+        {
+            "name": "Mrs. Kalavati Sharma",
+            "city": "Maheshwar",
+            "phone": "7746882611"
+        },
+        {
+            "name": "Mrs. Sandhya Sharma",
+            "city": "Mandleshwar",
+            "phone": "7692978936"
+        },
+        {
+            "name": "Mrs. Trupti Billore",
+            "city": "Rahatgaon",
+            "phone": "9340048632"
+        },
+        {
+            "name": "Mrs. Jyoti Parsai",
+            "city": "Ujjain",
+            "phone": "9425985735"
+        },
+        {
+            "name": "Mrs. Sushma Narmadey",
+            "city": "Ratlam",
+            "phone": "9826017988"
+        }
+    ],
+    "upadhyaksh": [
+        {
+            "name": "Mrs. Meena Bargale",
+            "city": "Harda",
+            "phone": "9926367555"
+        },
+        {
+            "name": "Mrs. Shashibala Pare",
+            "city": "Jabalpur",
+            "phone": "6264338072"
+        },
+        {
+            "name": "Mrs. Asha Badole",
+            "city": "Dharampuri",
+            "phone": "9575682469"
+        },
+        {
+            "name": "Mrs. Bharati Khede",
+            "city": "Bhopal (Milan)",
+            "phone": "9753696537"
+        },
+        {
+            "name": "Miss Antara Barche",
+            "city": "Khargone",
+            "phone": "9425089473"
+        },
+        {
+            "name": "Mrs. Rachna Sohni",
+            "city": "Barwani",
+            "phone": "9893396714"
+        },
+        {
+            "name": "Mrs. Nirmala Ruiwala",
+            "city": "Pithampur",
+            "phone": "9589360733"
+        },
+        {
+            "name": "Mrs. Bhavna Sharma",
+            "city": "Ratlam",
+            "phone": "9754881125"
+        },
+        {
+            "name": "Mrs. Aruna Sharma",
+            "city": "Dhar",
+            "phone": "7828099633"
+        },
+        {
+            "name": "Mrs. Manisha Upadhyay",
+            "city": "Dhamnod",
+            "phone": "9425482019"
+        },
+        {
+            "name": "Mrs. Vibha Upadhyay",
+            "city": "Khalghat",
+            "phone": "8109250007"
+        },
+        {
+            "name": "Mrs. Archana Pagare",
+            "city": "Rau",
+            "phone": "8966926777"
+        },
+        {
+            "name": "Mrs. Ranjana Maltare",
+            "city": "Dewas",
+            "phone": "8989740754"
+        },
+        {
+            "name": "Mrs. Sadhana Barsalay",
+            "city": "Timrani",
+            "phone": "9977972889"
+        },
+        {
+            "name": "Mrs. Rajshri Guha",
+            "city": "Nagpur",
+            "phone": "9823953399"
+        },
+        {
+            "name": "Mrs. Mamta Geete",
+            "city": "Narmadapuram",
+            "phone": "8827079796"
+        },
+        {
+            "name": "Mrs. Mamta Barche",
+            "city": "Khandwa",
+            "phone": "9977432073"
+        },
+        {
+            "name": "Mrs. Kavita Chaturvedi",
+            "city": "Mumbai",
+            "phone": "8779964768"
+        },
+        {
+            "name": "Mrs. Manisha Pare",
+            "city": "Sehore",
+            "phone": "7999792641"
+        },
+        {
+            "name": "Mrs. Snehlata Joshi",
+            "city": "Kasrawad",
+            "phone": "8989529442"
+        },
+        {
+            "name": "Mrs. Amrita Chaure",
+            "city": "Seoni",
+            "phone": "9575615958"
+        },
+        {
+            "name": "Mrs. Archana Kothari",
+            "city": "Barwah",
+            "phone": "9407477837"
+        },
+        {
+            "name": "Mrs. Sarita Billore",
+            "city": "Khargone",
+            "phone": "9977814314"
+        },
+        {
+            "name": "Mrs. Seema Sharma",
+            "city": "Sanavad",
+            "phone": "7415347578"
+        },
+        {
+            "name": "Mrs. Rekha Gargav",
+            "city": "Delhi",
+            "phone": "9873229689"
+        },
+        {
+            "name": "Mrs. Pushpa Kashiv",
+            "city": "Indore",
+            "phone": "7697428201"
+        },
+        {
+            "name": "Mrs. Manorama Pare",
+            "city": "Sirali",
+            "phone": "9009051775"
+        },
+        {
+            "name": "Mrs. Rekha Atre",
+            "city": "Gujarat",
+            "phone": "7359768354"
+        },
+        {
+            "name": "Mrs. Rekha Atre",
+            "city": "Bediya",
+            "phone": "7773829952"
+        },
+        {
+            "name": "Mrs. Jagriti Geete",
+            "city": "Punasa",
+            "phone": "9424886539"
+        },
+        {
+            "name": "Mrs. Chanchala Barve",
+            "city": "Indore",
+            "phone": "9977220588"
+        }
+    ],
+    "mahamantri": [
+        {
+            "name": "Mrs. Achala Guha",
+            "city": "Harda",
+            "phone": "7987505674"
+        },
+        {
+            "name": "Mrs. Minakshi Pagare",
+            "city": "Bhopal (Milan)",
+            "phone": "9826737789"
+        },
+        {
+            "name": "Mrs. Priyanka Sharma",
+            "city": "Mandleshwar",
+            "phone": "7772835544"
+        },
+        {
+            "name": "Mrs. Varsha Sharma",
+            "city": "Indore",
+            "phone": "7489387768"
+        },
+        {
+            "name": "Mrs. Bhavna Billore",
+            "city": "Khandwa",
+            "phone": "9407195888"
+        },
+        {
+            "name": "Mrs. Sonali Joshi",
+            "city": "Kasrawad",
+            "phone": "6265193656"
+        }
+    ],
+    "mantri": [
+        {
+            "name": "Mrs. Purnima Maltare",
+            "city": "Dhar",
+            "phone": "8770450223"
+        },
+        {
+            "name": "Mrs. Purnima Barche",
+            "city": "Kasrawad",
+            "phone": "9691621632"
+        },
+        {
+            "name": "Mrs. Vandana Sharma",
+            "city": "Karhi",
+            "phone": "6266879978"
+        },
+        {
+            "name": "Mrs. Adarsh Daftari",
+            "city": "Sanavad",
+            "phone": "8085127761"
+        },
+        {
+            "name": "Mrs. Reena Sarmandal",
+            "city": "Dewas",
+            "phone": "9479511970"
+        },
+        {
+            "name": "Mrs. Pooja Pagare",
+            "city": "Harsud",
+            "phone": "8963933233"
+        },
+        {
+            "name": "Mrs. Rekha Khede",
+            "city": "Sendhwa",
+            "phone": "9575014884"
+        },
+        {
+            "name": "Mrs. Anita Narmadey",
+            "city": "Dhar",
+            "phone": "8889159752"
+        },
+        {
+            "name": "Mrs. Ranu Saad",
+            "city": "Pandhana",
+            "phone": "7225859760"
+        },
+        {
+            "name": "Mrs. Priyanka Sharma",
+            "city": "Indore",
+            "phone": "7697640565"
+        },
+        {
+            "name": "Mrs. Rajshri Sharma",
+            "city": "Punasa",
+            "phone": "8269926120"
+        },
+        {
+            "name": "Mrs. Shakuntala Pare",
+            "city": "Itarsi",
+            "phone": "9754755556"
+        },
+        {
+            "name": "Mrs. Padma Sharma",
+            "city": "Mhow",
+            "phone": "7999603699"
+        },
+        {
+            "name": "Mrs. Kshama Dongre",
+            "city": "Khandwa",
+            "phone": "7000744663"
+        },
+        {
+            "name": "Mrs. Kshama Shukla",
+            "city": "Sirali",
+            "phone": "8269569040"
+        },
+        {
+            "name": "Mrs. Pinky Joshi",
+            "city": "Maheshwar",
+            "phone": "9406665116"
+        },
+        {
+            "name": "Mrs. Ritika Pare",
+            "city": "Sehore",
+            "phone": "9340646479"
+        },
+        {
+            "name": "Mrs. Anamika Atre",
+            "city": "Khandwa",
+            "phone": "9826949563"
+        },
+        {
+            "name": "Mrs. Smriti Kashiv",
+            "city": "Raipur",
+            "phone": "9425510371"
+        },
+        {
+            "name": "Mrs. Ankita Sharma",
+            "city": "Dhamnod",
+            "phone": "7000442866"
+        },
+        {
+            "name": "Mrs. Sangeeta Sohni",
+            "city": "Bamanala",
+            "phone": "9826564424"
+        },
+        {
+            "name": "Mrs. Rashmi Chandre",
+            "city": "Pandhana",
+            "phone": "9826011738"
+        },
+        {
+            "name": "Mrs. Pinky Barche",
+            "city": "Bakanar",
+            "phone": "9753706046"
+        },
+        {
+            "name": "Mrs. Nilima Temle",
+            "city": "Indore",
+            "phone": "8319665130"
+        },
+        {
+            "name": "Mrs. Anjali Pagare",
+            "city": "Sanavad",
+            "phone": "8770139952"
+        },
+        {
+            "name": "Mrs. Monika Sakalye",
+            "city": "Indore",
+            "phone": "7974161845"
+        },
+        {
+            "name": "Mrs. Seema Chaukade",
+            "city": "Mundi",
+            "phone": "9171510343"
+        },
+        {
+            "name": "Mrs. Shweta Maltare",
+            "city": "Khargone",
+            "phone": "9425715997"
+        },
+        {
+            "name": "Mrs. Pratibha Gargav",
+            "city": "Harda",
+            "phone": "8817566407"
+        },
+        {
+            "name": "Mrs. Upasana Barche",
+            "city": "Bediya",
+            "phone": "9039043413"
+        },
+        {
+            "name": "Mrs. Preeti Upadhyay",
+            "city": "Pithampur",
+            "phone": "9926681359"
+        }
+    ],
+    "koshAdhyaksh": [
+        {
+            "name": "Mrs. Manisha Shastri",
+            "city": "Maheshwar",
+            "phone": "7000362212"
+        }
+    ],
+    "sahkoshAdhyaksh": [
+        {
+            "name": "Mrs. Kalpana Tare",
+            "city": "Dhamnod",
+            "phone": "9977572926"
+        }
+    ],
+    "sachiv": [
+        {
+            "name": "Mrs. Sangeeta Parashar",
+            "city": "Bhopal",
+            "phone": "8959907660"
+        },
+        {
+            "name": "Mrs. Poonam Pare",
+            "city": "Timrani",
+            "phone": "9999897225"
+        },
+        {
+            "name": "Mrs. Aarti Pare",
+            "city": "Hoshangabad",
+            "phone": "8319418926"
+        },
+        {
+            "name": "Mrs. Priyanka Atre",
+            "city": "Ratlam",
+            "phone": "9753948007"
+        },
+        {
+            "name": "Mrs. Mona Billore",
+            "city": "Kolar Bhopal",
+            "phone": "9407554273"
+        },
+        {
+            "name": "Mrs. Bhavna Mandloi",
+            "city": "Dharampuri",
+            "phone": "7566542801"
+        },
+        {
+            "name": "Mrs. Alpana Sharma",
+            "city": "Indore",
+            "phone": "9144860899"
+        },
+        {
+            "name": "Mrs. Srishti Shukla",
+            "city": "Kasrawad",
+            "phone": "9165368151"
+        },
+        {
+            "name": "Mrs. Prachi Barve",
+            "city": "Bhopal",
+            "phone": "7749994437"
+        },
+        {
+            "name": "Mrs. Lakshmi Kothari",
+            "city": "Khirkiya",
+            "phone": "7999477871"
+        },
+        {
+            "name": "Mrs. Sonu Sharma",
+            "city": "Pithampur",
+            "phone": "7697670931"
+        },
+        {
+            "name": "Mrs. Bindu Chandra",
+            "city": "Mandsaur",
+            "phone": "9424077778"
+        },
+        {
+            "name": "Mrs. Santoshi Sharma",
+            "city": "Mandleshwar",
+            "phone": "9165232203"
+        },
+        {
+            "name": "Mrs. Suhani Joshi",
+            "city": "Indore",
+            "phone": "8719952210"
+        },
+        {
+            "name": "Mrs. Sandhya Pagare",
+            "city": "Indore",
+            "phone": "9407423471"
+        },
+        {
+            "name": "Mrs. Rekha Upadhyay",
+            "city": "Delhi",
+            "phone": "9971017880"
+        },
+        {
+            "name": "Mrs. Preeti Sharma",
+            "city": "Dhar",
+            "phone": "9617487976"
+        },
+        {
+            "name": "Mrs. Kritika Chaure",
+            "city": "Rau",
+            "phone": "7771808800"
+        },
+        {
+            "name": "Mrs. Nisha Dongre",
+            "city": "Mandleshwar",
+            "phone": "9926429039"
+        }
+    ],
+    "sadasy": [
+        {
+            "name": "Mrs. Madhuri Joshi",
+            "city": "Dewas",
+            "phone": "9685249889"
+        },
+        {
+            "name": "Mrs. Ruchi Chaure",
+            "city": "Khirkiya",
+            "phone": "9926030204"
+        },
+        {
+            "name": "Mrs. Urmila Pagare",
+            "city": "Dewas",
+            "phone": "9424325580"
+        },
+        {
+            "name": "Mrs. Sapna Sharma",
+            "city": "Sanwer",
+            "phone": "9098774231"
+        },
+        {
+            "name": "Mrs. Shivani Shukla",
+            "city": "Nepanagar",
+            "phone": "6265631868"
+        },
+        {
+            "name": "Mrs. Nivedita Sharma",
+            "city": "Dhar",
+            "phone": "9425406591"
+        },
+        {
+            "name": "Mrs. Anubha Gargav",
+            "city": "Jabalpur",
+            "phone": "9131271963"
+        },
+        {
+            "name": "Mrs. Minakshi Barche",
+            "city": "Dhamnod",
+            "phone": "9783755445"
+        },
+        {
+            "name": "Mrs. Sapna Pathak",
+            "city": "Sanwer",
+            "phone": "9243693663"
+        },
+        {
+            "name": "Mrs. Anshu Gavshinde",
+            "city": "Barwani",
+            "phone": "9893584545"
+        },
+        {
+            "name": "Mrs. Shikha Sharma",
+            "city": "Khargone",
+            "phone": "9009632309"
+        },
+        {
+            "name": "Mrs. Ekta Sharma",
+            "city": "Mundi",
+            "phone": "9754917804"
+        },
+        {
+            "name": "Mrs. Neha Upadhyay",
+            "city": "Barwani",
+            "phone": "9425087122"
+        },
+        {
+            "name": "Mrs. Nidhi Sohni",
+            "city": "Pithampur",
+            "phone": "9753868999"
+        },
+        {
+            "name": "Mrs. Madhubala Mahoday",
+            "city": "Mundi",
+            "phone": "7869627986"
+        },
+        {
+            "name": "Mrs. Ritu Diwan",
+            "city": "Seoni",
+            "phone": "6260165662"
+        },
+        {
+            "name": "Mrs. Aarti Kanungo",
+            "city": "Bamanala",
+            "phone": "8770441839"
+        },
+        {
+            "name": "Mrs. Rupa Sharma",
+            "city": "Karhi",
+            "phone": "9575101721"
+        },
+        {
+            "name": "Mrs. Urvashi Pare",
+            "city": "Indore",
+            "phone": "8959347080"
+        },
+        {
+            "name": "Mrs. Pushpa Kashiv",
+            "city": "Indore",
+            "phone": "7697428201"
+        },
+        {
+            "name": "Mrs. Prafullabala Parashar",
+            "city": "Itarsi",
+            "phone": "9131857678"
+        },
+        {
+            "name": "Mrs. Harshita Shukla",
+            "city": "Pune",
+            "phone": "9340723460"
+        },
+        {
+            "name": "Mrs. Purnima Billore",
+            "city": "Indore",
+            "phone": "8319477198"
+        },
+        {
+            "name": "Mrs. Sangeeta Joshi",
+            "city": "Maheshwar",
+            "phone": "6263830974"
+        },
+        {
+            "name": "Mrs. Preeti Upadhyay",
+            "city": "Pithampur",
+            "phone": "9826638203"
+        },
+        {
+            "name": "Mrs. Dipali Negi",
+            "city": "Karhi",
+            "phone": "9165752453"
+        },
+        {
+            "name": "Mrs. Aruna Gavshinde",
+            "city": "Ratlam",
+            "phone": "9926506577"
+        },
+        {
+            "name": "Mrs. Sushma Pare",
+            "city": "Hoshangabad",
+            "phone": "9893217989"
+        },
+        {
+            "name": "Mr. Anjali Sharma",
+            "city": "Pithampur",
+            "phone": "7697261583"
+        },
+        {
+            "name": "Mrs. Seema Joshi",
+            "city": "Mandleshwar",
+            "phone": "9977506485"
+        },
+        {
+            "name": "Mrs. Vinit Chaure",
+            "city": "Maheshwar",
+            "phone": "8109616512"
+        },
+        {
+            "name": "Mrs. Preeti Atre",
+            "city": "Maheshwar",
+            "phone": "7000915985"
+        },
+        {
+            "name": "Mrs. Padma Sharma",
+            "city": "Khargone",
+            "phone": "9479435109"
+        },
+        {
+            "name": "Mrs. Sandhya Sharma",
+            "city": "Dhamnod",
+            "phone": "8827000873"
+        }
+    ],
+    "sanskritikPrakostha": [
+        {
+            "name": "Mrs. Shweta Keshare",
+            "city": "Barwah",
+            "phone": "7000284425"
+        },
+        {
+            "name": "Mrs. Ankita Shukla",
+            "city": "Kasrawad",
+            "phone": "9407458601"
+        },
+        {
+            "name": "Mrs. Preeti Dongre",
+            "city": "Mandleshwar",
+            "phone": "9926424804"
+        },
+        {
+            "name": "Mrs. Trupti Khale",
+            "city": "Sendhwa",
+            "phone": "9425088217"
+        },
+        {
+            "name": "Mrs. Deepti Chaturvedi",
+            "city": "Ujjain",
+            "phone": "9425990354"
+        },
+        {
+            "name": "Mrs. Mridula Billore",
+            "city": "Timrani",
+            "phone": "9977743373"
+        },
+        {
+            "name": "Mrs. Rishika Badole",
+            "city": "Barwah",
+            "phone": "7354381416"
+        },
+        {
+            "name": "Mrs. Bhavna Mahoday",
+            "city": "Khandwa",
+            "phone": "9826418517"
+        },
+        {
+            "name": "Mrs. Shikha Upadhyay",
+            "city": "Itarsi",
+            "phone": "6263303963"
+        },
+        {
+            "name": "Mrs. Varsha Billore",
+            "city": "Karhi",
+            "phone": "7047703692"
+        },
+        {
+            "name": "Mrs. Sujata Khale",
+            "city": "Bhopal",
+            "phone": "6260490159"
+        },
+        {
+            "name": "Mrs. Shashi Shakargay",
+            "city": "Kolar",
+            "phone": "9407278933"
+        },
+        {
+            "name": "Mrs. Sunita Maltare",
+            "city": "Ujjain",
+            "phone": "9425989611"
+        },
+        {
+            "name": "Mrs. Nutan Bhatt",
+            "city": "Ratlam",
+            "phone": "9981296842"
+        },
+        {
+            "name": "Mrs. Kalash Joshi",
+            "city": "Timrani",
+            "phone": "8305340966"
+        },
+        {
+            "name": "Mrs. Varsha Sharma",
+            "city": "Mandleshwar",
+            "phone": "7000984009"
+        },
+        {
+            "name": "Mrs. Minakshi Kanungo",
+            "city": "Ahmedabad",
+            "phone": "9824346008"
+        }
+    ],
+    "mediaPramukh": [
+        {
+            "name": "Mrs. Pragati Pare",
+            "city": "Mumbai",
+            "phone": "9967718397"
+        },
+        {
+            "name": "Mrs. Megha Pare",
+            "city": "Harda",
+            "phone": "6263261714"
+        },
+        {
+            "name": "Mrs. Pooja Acharya",
+            "city": "Rau",
+            "phone": "8226079980"
+        },
+        {
+            "name": "Mrs. Megha Tare",
+            "city": "Rau",
+            "phone": "9806244846"
+        },
+        {
+            "name": "Mrs. Neha Joshi",
+            "city": "Dhamnod",
+            "phone": "7000979848"
+        },
+        {
+            "name": "Mrs. Mangala Upadhyay",
+            "city": "Bhikangaon",
+            "phone": "8839690081"
+        },
+        {
+            "name": "Mrs. Sweety Dalke",
+            "city": "Ujjain",
+            "phone": "9926034432"
+        },
+        {
+            "name": "Mrs. Purva Barche",
+            "city": "Khargone",
+            "phone": "9826431491"
+        },
+        {
+            "name": "Mrs. Mamta Billore",
+            "city": "Ahmedabad",
+            "phone": "9723067977"
+        },
+        {
+            "name": "Mrs. Ranu Sohni",
+            "city": "Sanavad",
+            "phone": "7987877231"
+        }
+    ],
+    "careerPramukh": [
+        {
+            "name": "Mrs. Srishti Pagare",
+            "city": "Bhopal",
+            "phone": "9867779141"
+        },
+        {
+            "name": "Mrs. Nidhi Keshare",
+            "city": "Bangalore",
+            "phone": "7974966383"
+        },
+        {
+            "name": "Mrs. Anushri Kanungo",
+            "city": "Pune",
+            "phone": "8517023001"
+        },
+        {
+            "name": "Mrs. Divya Joshi",
+            "city": "Delhi",
+            "phone": "9873563333"
+        },
+        {
+            "name": "Mrs. Bharati Poore",
+            "city": "Pravasi (Overseas)",
+            "phone": "9881009885"
+        }
+    ],
+    "kalaSanskritPrakostha": [
+        {
+            "name": "Mrs. Jyoti Dongre",
+            "city": "Maheshwar",
+            "phone": "7999314501"
+        },
+        {
+            "name": "Mrs. Sunita Billore",
+            "city": "Ujjain",
+            "phone": "9406810256"
+        },
+        {
+            "name": "Mrs. Sandhya Sohni",
+            "city": "Mandleshwar",
+            "phone": "9407133114"
+        },
+        {
+            "name": "Mrs. Kiran Billore",
+            "city": "Timrani",
+            "phone": "7470494769"
+        },
+        {
+            "name": "Mrs. Rajni Upadhyay",
+            "city": "Khargone",
+            "phone": "6263179738"
+        },
+        {
+            "name": "Mrs. Shweta Sharma",
+            "city": "Khargone",
+            "phone": "9926012740"
+        },
+        {
+            "name": "Mrs. Sheela Sakalye",
+            "city": "Bhopal",
+            "phone": "9131490082"
+        },
+        {
+            "name": "Mrs. Nandini Upadhyay",
+            "city": "Bhopal",
+            "phone": "9425013140"
+        }
+    ],
+    "sahityaSangamPrakostha": [
+        {
+            "name": "Mrs. Lakshmi Chinche",
+            "city": "Barwah",
+            "phone": "9755384124"
+        },
+        {
+            "name": "Mrs. Jagriti Dongre",
+            "city": "Mandleshwar",
+            "phone": "8120114800"
+        },
+        {
+            "name": "Mrs. Jivanlata Sharma",
+            "city": "Barwani",
+            "phone": "7000050762"
+        },
+        {
+            "name": "Mrs. Rashmi Moyade",
+            "city": "Ujjain",
+            "phone": "9131833294"
+        },
+        {
+            "name": "Mrs. Damini Pagare",
+            "city": "Barwah",
+            "phone": "7694080775"
+        },
+        {
+            "name": "Mrs. Nisha Upadhyay",
+            "city": "Barwani",
+            "phone": "8989666729"
+        },
+        {
+            "name": "Mrs. Nihar Tare",
+            "city": "सिहोर",
+            "phone": "8109691852"
+        },
+        {
+            "name": "Mrs. Jayshri Sakalye",
+            "city": "Raipur",
+            "phone": "7772080666"
+        },
+        {
+            "name": "Mrs. Rachna Parashar",
+            "city": "Narmadapuram",
+            "phone": "9406929829"
+        },
+        {
+            "name": "Mrs. Priyanka Sharma Upadhyay",
+            "city": "Gujarat",
+            "phone": "9659419930"
+        },
+        {
+            "name": "Mrs. Jyoti Joshi",
+            "city": "Bamanala",
+            "phone": "7000927647"
+        },
+        {
+            "name": "Miss Rashmi Upadhyay",
+            "city": "Ratlam",
+            "phone": "9407417180"
+        }
+    ],
+    "swasthyaEvamYogPrakostha": [
+        {
+            "name": "Dr. Shashi Billore",
+            "city": "Indore",
+            "phone": "9375943624"
+        },
+        {
+            "name": "Dr. Trupti Bhargav",
+            "city": "Indore",
+            "phone": "9009869868"
+        },
+        {
+            "name": "Dr. Samridhi Atre",
+            "city": "Khargone",
+            "phone": "9916492133"
+        },
+        {
+            "name": "Dr. Richa Pare",
+            "city": "Itarsi",
+            "phone": "9617342722"
+        },
+        {
+            "name": "Dr. Reena Sharma",
+            "city": "Ahmedabad",
+            "phone": "9978662400"
+        },
+        {
+            "name": "Dr. Aradhana Chaure",
+            "city": "Ahmedabad",
+            "phone": "6263313389"
+        },
+        {
+            "name": "Dr. Sonal Chaure",
+            "city": "Delhi",
+            "phone": "9810579389"
+        },
+        {
+            "name": "Dr. Sakshi Kanungo",
+            "city": "Barwani",
+            "phone": "8360624418"
+        },
+        {
+            "name": "Dr. Kamayani Mahoday",
+            "city": "Indore",
+            "phone": "9971397114"
+        },
+        {
+            "name": "Dr. Preeti Dongre",
+            "city": "Mandleshwar",
+            "phone": "9826254506"
+        },
+        {
+            "name": "Dr. Maya Sharma",
+            "city": "Indore",
+            "phone": "9424011224"
+        },
+        {
+            "name": "Dr. Manasi Sharma",
+            "city": "Indore",
+            "phone": "7987336047"
+        },
+        {
+            "name": "Dr. Minal Sharaf",
+            "city": "Bhopal",
+            "phone": "8819050040"
+        },
+        {
+            "name": "Mrs. Bharati Sharma",
+            "city": "Ujjain",
+            "phone": "9479426174"
+        },
+        {
+            "name": "Mrs. Vinita Sharma",
+            "city": "Indore",
+            "phone": "7000630803"
+        },
+        {
+            "name": "Mrs. Anupama Shakargay",
+            "city": "Indore",
+            "phone": "9669142135"
+        },
+        {
+            "name": "Mrs. Megha Sohni",
+            "city": "Indore",
+            "phone": "8878844479"
+        }
+    ],
+    "vidhikSahayataPrakostha": [
+        {
+            "name": "Mrs. Nidhi Muzmer Sharma",
+            "city": "Sanavad",
+            "phone": "9200311943"
+        },
+        {
+            "name": "Mrs. Sapna Joshi",
+            "city": "Bhopal",
+            "phone": "7477017179"
+        },
+        {
+            "name": "Miss Riddhi Dongre",
+            "city": "Mandleshwar",
+            "phone": "6267614471"
+        },
+        {
+            "name": "Mrs. Purva Sharma",
+            "city": "Jabalpur",
+            "phone": "8120852152"
+        },
+        {
+            "name": "Mrs. Madhuri Shukla",
+            "city": "Mandleshwar",
+            "phone": "9131386403"
+        },
+        {
+            "name": "Mrs. Manjulata Shukla",
+            "city": "Bhopal (Kolar)",
+            "phone": "8839690745"
+        },
+        {
+            "name": "Miss Kalpavi Khede",
+            "city": "Sendhwa",
+            "phone": "8770070886"
+        }
+    ],
+    "sanskarShilpiPrakostha": [
+        {
+            "name": "Mrs. Durga Sharma",
+            "city": "Mhow",
+            "phone": "9424885360"
+        },
+        {
+            "name": "Mrs. Seema Rakesh Geete",
+            "city": "Sanavad",
+            "phone": "9898580902"
+        },
+        {
+            "name": "Mrs. Sangeeta Sharma",
+            "city": "Indore/Dhamnod",
+            "phone": "9691008725"
+        },
+        {
+            "name": "Mrs. Usha Dongre",
+            "city": "Ujjain",
+            "phone": "9713616813"
+        },
+        {
+            "name": "Mrs. Pushpa Sharma",
+            "city": "Dhar",
+            "phone": "9424548505"
+        },
+        {
+            "name": "Mrs. Rashmi Joshi",
+            "city": "Indore",
+            "phone": "9009070055"
+        },
+        {
+            "name": "Mrs. Ranjana Billore",
+            "city": "Indore",
+            "phone": "9826094655"
+        }
+    ],
+    "vyaparVistaarPrakostha": [
+        {
+            "name": "Mrs. Aarti Khale",
+            "city": "Indore",
+            "phone": "9425400474"
+        },
+        {
+            "name": "Mrs. Prada Moyade",
+            "city": "Indore",
+            "phone": "9669152999"
+        },
+        {
+            "name": "Mrs. Sonal Sharma",
+            "city": "Kodariya Mhow",
+            "phone": "9669847789"
+        },
+        {
+            "name": "Mrs. Supriya Bandawala",
+            "city": "Pune",
+            "phone": "7974952408"
+        },
+        {
+            "name": "Mrs. Neha Nitin Dongre",
+            "city": "Pune",
+            "phone": ""
+        },
+        {
+            "name": "Mrs. Kiran Khede",
+            "city": "Bhopal (Milan)",
+            "phone": "9893323329"
+        },
+        {
+            "name": "Mrs. Sarika Sharma",
+            "city": "Ujjain",
+            "phone": "9981332677"
+        },
+        {
+            "name": "Mrs. Richa Shukla",
+            "city": "Indore",
+            "phone": "9328055556"
+        },
+        {
+            "name": "Mrs. Sarika Chaure",
+            "city": "Dewas",
+            "phone": "8319500991"
+        },
+        {
+            "name": "Mrs. Ranu Barve",
+            "city": "Indore",
+            "phone": "7415513100"
+        },
+        {
+            "name": "Mrs. Aradhana Sharma",
+            "city": "Indore",
+            "phone": "9755504555"
+        },
+        {
+            "name": "Mrs. Shreya Barve",
+            "city": "Ahmedabad",
+            "phone": "9925499858"
+        },
+        {
+            "name": "Miss Pragya Shukla",
+            "city": "Maheshwar",
+            "phone": "8109446497"
+        }
+    ],
+    "annapurnaPrakostha": [
+        {
+            "name": "Mrs. Suman Poore",
+            "city": "Indore",
+            "phone": "9009922766"
+        },
+        {
+            "name": "Mrs. Seema Geete",
+            "city": "Indore",
+            "phone": "9898580902"
+        },
+        {
+            "name": "Mrs. Priyanka Khende",
+            "city": "Pune",
+            "phone": "9926641831"
+        },
+        {
+            "name": "Mrs. Shweta Bhatt",
+            "city": "Jabalpur",
+            "phone": "6268540935"
+        },
+        {
+            "name": "Mrs. Sakshi Mahoday",
+            "city": "Chennai",
+            "phone": "9754555481"
+        },
+        {
+            "name": "Mrs. Aarti Joshi",
+            "city": "Indore",
+            "phone": "9229449884"
+        },
+        {
+            "name": "Mrs. Padma Sharma",
+            "city": "Bhopal",
+            "phone": "8989097261"
+        },
+        {
+            "name": "Mrs. Madhuri Pagare",
+            "city": "Khandwa",
+            "phone": "9926022063"
+        }
+    ],
+    "vastuEvamJyotish": [
+        {
+            "name": "Mrs. Parul Pagare",
+            "city": "Indore",
+            "phone": "9977980464"
+        },
+        {
+            "name": "Mrs. Deepshikha Shukla",
+            "city": "Indore",
+            "phone": "8085659554"
+        }
+    ],
+    "ikaiPramukh": [
+        {
+            "name": "Mrs. Keeti Ravindra Chaure",
+            "city": "Khandwa",
+            "phone": "9907520400"
+        },
+        {
+            "name": "Mrs. Aparna Joshi",
+            "city": "Hoshangabad",
+            "phone": "9981183466"
+        },
+        {
+            "name": "Mrs. Rekha Indurkar",
+            "city": "Dhar",
+            "phone": "9424559421"
+        },
+        {
+            "name": "Mrs. Sandhya Chaure",
+            "city": "Bhopal",
+            "phone": "8989208599"
+        },
+        {
+            "name": "Mrs. Sunita Upadhyay",
+            "city": "Kolar Bhopal",
+            "phone": "7974264860"
+        },
+        {
+            "name": "Mrs. Purva Shukla",
+            "city": "Milan Bhopal",
+            "phone": "7803932293"
+        },
+        {
+            "name": "Mrs. Vandana Geete",
+            "city": "Ujjain",
+            "phone": "8319604543"
+        },
+        {
+            "name": "Mrs. Garima Chaure",
+            "city": "Ratlam",
+            "phone": "9893957660"
+        },
+        {
+            "name": "Mrs. Vandana Joshi",
+            "city": "Jabalpur",
+            "phone": "8989202282"
+        },
+        {
+            "name": "Mrs. Aastha Atre",
+            "city": "Delhi NCR",
+            "phone": "9873229689"
+        },
+        {
+            "name": "Mrs. Ranjana Chaure",
+            "city": "Raipur",
+            "phone": "9340668684"
+        },
+        {
+            "name": "Mrs. Trupti Chaure",
+            "city": "Mumbai",
+            "phone": "9407458788"
+        },
+        {
+            "name": "Mrs. Bharati Pagare",
+            "city": "Vadodara",
+            "phone": "7984885341"
+        },
+        {
+            "name": "Mrs. Mukta Barve",
+            "city": "Khargone",
+            "phone": "8966945594"
+        },
+        {
+            "name": "Mrs. Bhavna Sharma",
+            "city": "Barwani",
+            "phone": "8827696704"
+        },
+        {
+            "name": "Mrs. Ranjana Billore",
+            "city": "Harda",
+            "phone": "9754657123"
+        },
+        {
+            "name": "Mrs. Diksha Shukla",
+            "city": "Indore",
+            "phone": "8085659554"
+        },
+        {
+            "name": "Mrs. Jayshri Guha",
+            "city": "Indore Zone-2",
+            "phone": "8839536847"
+        },
+        {
+            "name": "Mrs. Pragati Gargav",
+            "city": "Pravasi (Overseas)",
+            "phone": "9945388834"
+        },
+        {
+            "name": "Mrs. Ankita Rajvaidya",
+            "city": "Sanavad",
+            "phone": "9770870484"
+        },
+        {
+            "name": "Mrs. Shakti Shastri",
+            "city": "Maheshwar",
+            "phone": "8720025390"
+        },
+        {
+            "name": "Mrs. Alka Rajvaidya",
+            "city": "Timrani",
+            "phone": "7024373758"
+        },
+        {
+            "name": "Mrs. Seema Sharma",
+            "city": "Vidarbha Nagpur",
+            "phone": "8208072034"
+        },
+        {
+            "name": "Mrs. Usha Dongre",
+            "city": "Mandleshwar",
+            "phone": "8963967238"
+        },
+        {
+            "name": "Mrs. Malti Sakalye",
+            "city": "Rahatgaon",
+            "phone": "7024373758"
+        },
+        {
+            "name": "Mrs. Sunita Parashar",
+            "city": "Khirkiya",
+            "phone": "9977915824"
+        },
+        {
+            "name": "Mrs. Mohita Sharma",
+            "city": "Harsud",
+            "phone": "9753367160"
+        },
+        {
+            "name": "Mrs. Aayushi Upadhyay",
+            "city": "Sirali",
+            "phone": "7879029728"
+        },
+        {
+            "name": "Mrs. Minakshi Chaure",
+            "city": "Pandhana",
+            "phone": "9039791245"
+        },
+        {
+            "name": "Mrs. Maya Sharma",
+            "city": "Kasrawad",
+            "phone": "6262093267"
+        },
+        {
+            "name": "Mrs. Asha Khede",
+            "city": "Barwah",
+            "phone": "9926861254"
+        },
+        {
+            "name": "Mrs. Manisha Sohni",
+            "city": "Sendhwa",
+            "phone": "7470999922"
+        },
+        {
+            "name": "Mrs. Manisha Sharma",
+            "city": "Mhow",
+            "phone": "7692073765"
+        },
+        {
+            "name": "Mrs. Jyoti Chaure",
+            "city": "Dewas",
+            "phone": "8827874756"
+        },
+        {
+            "name": "Mrs. Renuka Atre",
+            "city": "Mundi",
+            "phone": "7447026228"
+        },
+        {
+            "name": "Mrs. Ratna Tare",
+            "city": "Bamanala",
+            "phone": "9981375399"
+        },
+        {
+            "name": "Mrs. Seema Parashar",
+            "city": "Itarsi",
+            "phone": "7000192162"
+        },
+        {
+            "name": "Mrs. Jayshri Shukla",
+            "city": "Sehore",
+            "phone": "9424985784"
+        },
+        {
+            "name": "Mrs. Pooja Gavshinde",
+            "city": "Rau",
+            "phone": "8770118778"
+        },
+        {
+            "name": "Mrs. Madhubala Dalke",
+            "city": "Pithampur",
+            "phone": "9131386403"
+        },
+        {
+            "name": "Mrs. Manisha Maltare",
+            "city": "Dhamnod",
+            "phone": "9584821100"
+        },
+        {
+            "name": "Mrs. Jayshri Katyani",
+            "city": "Seoni Malwa",
+            "phone": "9827658259"
+        },
+        {
+            "name": "Mrs. Sunita Barve",
+            "city": "Karhi",
+            "phone": "8517810200"
+        },
+        {
+            "name": "Mrs. Mamta Khede",
+            "city": "Bediya",
+            "phone": "8817122368"
+        },
+        {
+            "name": "Mrs. Shubhangi Sharma",
+            "city": "Dharampuri",
+            "phone": "8878320313"
+        },
+        {
+            "name": "Mrs. Mamta Sharma",
+            "city": "Sanwer",
+            "phone": "9926958258"
+        },
+        {
+            "name": "Mrs. Ranjana Kanungo",
+            "city": "Bakanar",
+            "phone": "9826730667"
+        },
+        {
+            "name": "Mrs. Harshita Sharma",
+            "city": "Narmada Nagar Punasa",
+            "phone": "9893655613"
+        }
+    ]
+}

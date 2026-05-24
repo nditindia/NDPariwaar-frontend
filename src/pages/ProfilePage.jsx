@@ -3,12 +3,13 @@ import { useAuth } from "../hooks/useAuth";
 import api from "../utils/apiClient";
 import { MEMBER_ENDPOINTS } from "../config/api";
 import { Pencil } from "lucide-react";
-import Professions from ".././components/Professions.json";
+import Professions from "../components/Professions.json";
 
 // ── Profile fields ─────────────────────────────────
 const PROFILE_FIELDS = [
   { id: "firstName", label: "First Name", type: "text", placeholder: "Enter First Name", required: true, half: false },
   { id: "lastName", label: "Last Name", type: "text", placeholder: "Enter Last Name", required: true, half: false },
+
   { id: "goutra", label: "Goutra", type: "text", placeholder: "Enter Goutra", required: true, half: true },
   { id: "profession", label: "Profession", type: "text", placeholder: "Enter Profession", required: true, half: true },
 
@@ -26,6 +27,10 @@ const PROFILE_FIELDS = [
   { id: "shortBio", label: "Short Bio", type: "textarea", placeholder: "Enter Short Bio", half: false },
   { id: "skills", label: "Skills", type: "text", placeholder: "Enter Skills", half: false },
 
+  // BUSINESS OPTION
+  { id: "IsBusiness", label: "Is Business", type: "checkbox", half: false },
+
+  // BUSINESS FIELDS
   { id: "businessName", label: "Business Name", type: "text", placeholder: "Enter Business Name", half: true },
   { id: "businessType", label: "Business Type", type: "text", placeholder: "Enter Business Type", half: true },
 
@@ -39,7 +44,12 @@ const PROFILE_FIELDS = [
   { id: "website", label: "Website", type: "url", placeholder: "Enter Website link", half: true }
 ];
 
-const INITIAL_FORM = Object.fromEntries(PROFILE_FIELDS.map(f => [f.id, ""]));
+const INITIAL_FORM = Object.fromEntries(
+  PROFILE_FIELDS.map(f => [
+    f.id,
+    f.type === "checkbox" ? false : ""
+  ])
+);
 
 export default function ProfilePage() {
   const { user, setUser } = useAuth();
@@ -52,6 +62,7 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
+
   const mapFormToApi = (formItem, user) => {
     return {
       firstName: formItem.firstName,
@@ -79,25 +90,16 @@ export default function ProfilePage() {
       email: formItem.email || "",
 
       address: formItem.address || "",
-      bio: formItem.shortBio || "",              // ✅ FIX
+      bio: formItem.shortBio || "",
       skills: formItem.skills || "",
 
-      servicesOffered: formItem.services || "",  // ✅ FIX
+      servicesOffered: formItem.services || "",
 
       facebookUrl: formItem.facebook || "",
       twitterUrl: "",
-      linkedInUrl: formItem.linkedin || "",      // ✅ FIX
-      instagramUrl: formItem.instagram || "",    // ✅ FIX
-      personalWebsite: formItem.website || "",   // ✅ FIX
-
-      highestQualification: "",
-      degree: "",
-      specialization: "",
-      universityOrCollege: "",
-      instituteName: "",
-      passingYear: 0,
-      percentage: 0,
-      grade: "",
+      linkedInUrl: formItem.linkedin || "",
+      instagramUrl: formItem.instagram || "",
+      personalWebsite: formItem.website || "",
 
       businessName: formItem.businessName || "",
       businessType: formItem.businessType || "",
@@ -105,18 +107,7 @@ export default function ProfilePage() {
       avatarUrl: ""
     };
   };
-  // Prefill
-  // useEffect(() => {
-  //   if (user) {
-  //     const updated = { ...INITIAL_FORM };
-  //     PROFILE_FIELDS.forEach(f => {
-  //       updated[f.id] = user[f.id] || "";
-  //     });
-  //     setFormItem(updated);
 
-  //     if (user.photoUrl) setPreview(user.photoUrl);
-  //   }
-  // }, [user]);
   useEffect(() => {
     const loadUser = async () => {
       try {
@@ -132,30 +123,49 @@ export default function ProfilePage() {
         );
 
         setUser(res.data.data);
-        setFormItem(res.data.data);
 
+        setFormItem({
+          ...INITIAL_FORM,
+          ...res.data.data
+        });
 
-        setPreview(imageUrl);
-        // backup
-        localStorage.setItem("mockUser", JSON.stringify(res.data));
+        if (res.data.data?.photoUrl) {
+          setPreview(res.data.data.photoUrl);
+        }
+
+        localStorage.setItem("mockUser", JSON.stringify(res.data.data));
       } catch (err) {
         const local = localStorage.getItem("mockUser");
-        if (local) setUser(JSON.parse(local));
+
+        if (local) {
+          const parsed = JSON.parse(local);
+          setUser(parsed);
+          setFormItem({
+            ...INITIAL_FORM,
+            ...parsed
+          });
+        }
       }
     };
 
     loadUser();
   }, []);
+
   // Change
   const handleChange = (e) => {
-    const { id, value } = e.target;
-    setFormItem(prev => ({ ...prev, [id]: value }));
+    const { id, value, type, checked } = e.target;
+
+    setFormItem(prev => ({
+      ...prev,
+      [id]: type === "checkbox" ? checked : value
+    }));
   };
 
   // File preview
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
     setPreview(URL.createObjectURL(file));
   };
 
@@ -164,6 +174,8 @@ export default function ProfilePage() {
     const errors = {};
 
     PROFILE_FIELDS.forEach(field => {
+      if (field.type === "checkbox") return;
+
       const value = (formItem[field.id] || "").trim();
 
       if (field.required && !value) {
@@ -172,6 +184,7 @@ export default function ProfilePage() {
 
       if (field.id === "email" && value) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
         if (!emailRegex.test(value)) {
           errors.email = "Invalid email";
         }
@@ -179,6 +192,7 @@ export default function ProfilePage() {
 
       if (field.id === "phone" && value) {
         const phoneRegex = /^[0-9]{10}$/;
+
         if (!phoneRegex.test(value)) {
           errors.phone = "Phone must be 10 digits";
         }
@@ -191,6 +205,7 @@ export default function ProfilePage() {
   // Upload photo
   const handlePhotoUpload = async () => {
     const file = fileRef.current?.files?.[0];
+
     if (!file) return null;
 
     const fd = new FormData();
@@ -217,6 +232,7 @@ export default function ProfilePage() {
     e.preventDefault();
 
     const errors = validateForm();
+
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
       return;
@@ -232,6 +248,7 @@ export default function ProfilePage() {
 
       if (fileRef.current?.files?.[0]) {
         const photoUrl = await handlePhotoUpload();
+
         if (photoUrl) updatedUser.photoUrl = photoUrl;
       }
 
@@ -251,11 +268,18 @@ export default function ProfilePage() {
       updatedUser = { ...updatedUser, ...res.data };
 
       setUser(updatedUser);
-      localStorage.setItem("mockUser", JSON.stringify(updatedUser));
+
+      localStorage.setItem(
+        "mockUser",
+        JSON.stringify(updatedUser)
+      );
 
       setSuccess("Profile updated successfully!");
     } catch (err) {
-      setError(err?.response?.data?.message || "Failed to update profile.");
+      setError(
+        err?.response?.data?.message ||
+        "Failed to update profile."
+      );
     } finally {
       setSaving(false);
     }
@@ -285,8 +309,13 @@ export default function ProfilePage() {
 
       {/* Header */}
       <div className="bg-gradient-to-r from-saffron-600 to-gold py-8 px-4 text-center text-white">
-        <h1 className="font-display text-3xl font-bold">My Profile</h1>
-        <p className="text-white/80 text-sm mt-1">Keep your profile updated</p>
+        <h1 className="font-display text-3xl font-bold">
+          My Profile
+        </h1>
+
+        <p className="text-white/80 text-sm mt-1">
+          Keep your profile updated
+        </p>
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-8">
@@ -294,7 +323,6 @@ export default function ProfilePage() {
         {/* Photo */}
         <div className="bg-white rounded-2xl shadow-md p-6 mb-6 text-center">
 
-          {/* IMAGE WRAPPER */}
           <div className="relative w-28 h-28 mx-auto">
 
             {preview ? (
@@ -308,7 +336,6 @@ export default function ProfilePage() {
               </div>
             )}
 
-            {/* EDIT ICON */}
             <button
               type="button"
               onClick={() => fileRef.current.click()}
@@ -317,7 +344,6 @@ export default function ProfilePage() {
               <Pencil size={16} />
             </button>
 
-            {/* HIDDEN INPUT */}
             <input
               type="file"
               ref={fileRef}
@@ -327,7 +353,6 @@ export default function ProfilePage() {
             />
           </div>
 
-          {/* UPDATE BUTTON */}
           <button
             onClick={handlePhotoUpload}
             className="mt-4 bg-saffron-500 hover:bg-saffron-600 text-white px-5 py-2 rounded-xl shadow"
@@ -337,64 +362,128 @@ export default function ProfilePage() {
         </div>
 
         {/* Alerts */}
-        {success && <div className="bg-green-50 text-green-700 p-3 mb-4 rounded">{success}</div>}
-        {error && <div className="bg-red-50 text-red-700 p-3 mb-4 rounded">{error}</div>}
+        {success && (
+          <div className="bg-green-50 text-green-700 p-3 mb-4 rounded">
+            {success}
+          </div>
+        )}
+
+        {error && (
+          <div className="bg-red-50 text-red-700 p-3 mb-4 rounded">
+            {error}
+          </div>
+        )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="bg-white p-6 rounded-2xl shadow-md space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white p-6 rounded-2xl shadow-md space-y-4"
+        >
 
           {rows.map((row, idx) => (
-            <div key={idx} className={row.length === 2 ? "grid grid-cols-1 sm:grid-cols-2 gap-4" : ""}>
-              {row.map(field => (
-                <div key={field.id}>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    {field.label}
-                    {field.required && <span className="text-saffron-600 ml-1">*</span>}
-                  </label>
+            <div
+              key={idx}
+              className={
+                row.length === 2
+                  ? "grid grid-cols-1 sm:grid-cols-2 gap-4"
+                  : ""
+              }
+            >
 
-                  {field.id === "profession" ? (
-                    <select
-                      id={field.id}
-                      value={formItem[field.id]}
-                      onChange={handleChange}
-                      className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-saffron-400 font-body text-sm"
-                    >
-                      <option value="">All Professions</option>
-                      {Professions
-                        .slice() // avoid mutating original array
-                        .sort((a, b) => a.name.localeCompare(b.name))
-                        .map((p) => (
-                          <option key={p.id} value={p.name}>
-                            {p.name}
-                          </option>
-                        ))}
-                    </select>
-                  ) : field.type === "textarea" ? (
-                    <textarea
-                      id={field.id}
-                      placeholder={field.placeholder}
-                      value={formItem[field.id]}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-saffron-400 text-sm"
-                    />
-                  ) : (
-                    <input
-                      id={field.id}
-                      type={field.type}
-                      placeholder={field.placeholder}
-                      value={formItem[field.id]}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-saffron-400 text-sm"
-                    />
-                  )}
+              {row.map(field => {
 
-                  {formErrors[field.id] && (
-                    <p className="text-red-500 text-xs mt-1">
-                      {formErrors[field.id]}
-                    </p>
-                  )}
-                </div>
-              ))}
+                // HIDE BUSINESS FIELDS
+                if (
+                  !formItem.IsBusiness &&
+                  ["businessName", "businessType", "address", "services"].includes(field.id)
+                ) {
+                  return null;
+                }
+
+                return (
+                  <div key={field.id}>
+
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      {field.label}
+
+                      {field.required && (
+                        <span className="text-saffron-600 ml-1">*</span>
+                      )}
+                    </label>
+
+                    {/* CHECKBOX */}
+                    {field.type === "checkbox" ? (
+                      <div className="flex px-5">
+                        <input
+                          id={field.id}
+                          type="checkbox"
+                          checked={formItem[field.id] || false}
+                          onChange={handleChange}
+                          className="h-5 w-5 accent-orange-500 cursor-pointer"
+                        />
+
+                      </div>
+
+                    ) : field.id === "profession" ? (
+
+                      <select
+                        id={field.id}
+                        value={formItem[field.id]}
+                        onChange={handleChange}
+                        className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-saffron-400 font-body text-sm"
+                      >
+                        <option value="">
+                          All Professions
+                        </option>
+
+                        {Professions
+                          .slice()
+                          .sort((a, b) =>
+                            a.name.localeCompare(b.name)
+                          )
+                          .map((p) => (
+                            <option
+                              key={p.id}
+                              value={p.name}
+                            >
+                              {p.name}
+                            </option>
+                          ))}
+                      </select>
+
+                    ) : field.type === "textarea" ? (
+
+                      <textarea
+                        id={field.id}
+                        placeholder={field.placeholder}
+                        value={formItem[field.id]}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-saffron-400 text-sm"
+                      />
+
+                    ) : (
+
+                      <input
+                        id={field.id}
+                        type={field.type}
+                        placeholder={field.placeholder}
+                        value={formItem[field.id]}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-saffron-400 text-sm"
+                      />
+
+                    )}
+
+                    {formErrors[field.id] && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {formErrors[field.id]}
+                      </p>
+                    )}
+
+                  </div>
+                );
+              })}
+
             </div>
           ))}
 
