@@ -28,7 +28,7 @@ export default function ForgotPassword() {
                     setSent(true);
                 }
             } else {
-                console.log("API Error:", data.message);
+               // console.log("API Error:", data.message);
             }
 
         } catch (err) {

@@ -21,7 +21,23 @@ function getCountdown(target) {
     secs: Math.floor((diff % 60000) / 1000),
   };
 }
-
+const COLORS = {
+  headerFrom: "#7A3714",
+  headerVia: "#D2691E",
+  headerTo: "#B8860B",
+  heroFrom: "#7A3714",
+  heroVia: "#D2691E",
+  heroTo: "#E8933A",
+  cream: "#FBF3E7",
+  accent: "#C9611F",
+  accentDark: "#7A2E1D",
+  textDark: "#4A2F27",
+  frameBg: "#F4E9D8",
+  frameBorder: "#E8933A",
+  cardBorder: "#EFE2CF",
+  footerFrom: "#8B3A1E",
+  footerTo: "#C9611F",
+};
 export default function FindJobs() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -99,7 +115,17 @@ export default function FindJobs() {
           
         </div>
       </main>
-
+       <footer
+        style={{
+          background: `linear-gradient(to right, ${COLORS.footerFrom}, ${COLORS.footerTo})`,
+          textAlign: "center",
+          padding: "24px 0",
+        }}
+      >
+        <p style={{ color: "rgba(255,255,255,0.9)", fontSize: 14, margin: 0 }}>
+          © {new Date().getFullYear()} NDIT India (NITI) Team — All rights reserved.
+        </p>
+      </footer>
     </div>
   );
 }

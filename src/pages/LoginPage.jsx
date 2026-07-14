@@ -7,7 +7,7 @@ const LOGIN_FIELDS = [
   {
     id: "email",
     label: "Email Address / Phone Number ",
-    type: "email",
+    type: "String",
     placeholder: "Enter your email or phone number",
     required: true,
   },

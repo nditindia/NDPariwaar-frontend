@@ -1,5 +1,5 @@
 {
-  "adhyaksh": [    { "name": "Shri Prabel Bhargav", "city": "Indore", "phone": "8889949605" }
+  "adhyaksh": [    { "name": "Shri Prabal Bhargav", "city": "Indore", "phone": "8889949605" }
 ],
 
   "upadhyaksh": [
@@ -10,13 +10,12 @@
     { "name": "Shri Piyush Joshi", "city": "Dhar", "phone": "9993465137" },
     { "name": "Shri Shubham Keshware", "city": "Dewas", "phone": "8770826355" },
     { "name": "Dr. Shri Rudraksh Geete", "city": "Pandhana", "phone": "8871435891" },
-    { "name": "Shri Rohit Shukla", "city": "Kasrawad", "phone": "9754218650" },
     { "name": "Shri Shrangi Upadhyay", "city": "Khandwa", "phone": "7389618224" },
     { "name": "Shri Jayant Pandya", "city": "Khargone", "phone": "7000034123" },
     { "name": "Shri Sachin Rajvaidya", "city": "Harda", "phone": "8602441149" }
   ],
 
-  "mahasachiv": [
+  "mahamantri": [
     { "name": "Shri Aniruddh Upadhyay", "city": "Indore", "phone": "9826880804" },
     { "name": "Shri Tarun Pagare", "city": "Indore", "phone": "8989229169" },
     { "name": "Shri Prashant Vinod Sharma", "city": "Dharmpuri", "phone": "8770744404" },
@@ -24,6 +23,7 @@
     { "name": "Shri Abhishek Kashiv", "city": "Timrani", "phone": "8959534982" },
     { "name": "Shri Abhilash Atre", "city": "Khargone", "phone": "9009354612" },
     { "name": "Shri Anmol Sharma", "city": "Punasa", "phone": "7389259555" },
+    { "name": "Shri Rohit Shukla", "city": "Kasrawad", "phone": "9754218650" },
     { "name": "Shri Satyam Joshi", "city": "Timrani", "phone": "8109933032" },
     { "name": "Shri Nitin Pagare", "city": "Khargone", "phone": "9826650352" },
     { "name": "Shri Rahul Billore", "city": "Maheshwar", "phone": "9981626334" },

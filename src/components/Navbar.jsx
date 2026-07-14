@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: "Find Jobs", path: "/findJobs" },
   { label: "Matrimonial", path: "/matrimonial" },
   { label: "My Profile", path: "/profile" },
+  { label: "Contact Us", path: "/contactus" },
 
 ];
 
@@ -34,7 +35,7 @@ export default function Navbar() {
     const token = localStorage.getItem("token");
     if (token) {
       const user = jwtDecode(token);
-      console.log(user);
+     // console.log(user);
       setCurrentUserDetails(user);
     }
   }

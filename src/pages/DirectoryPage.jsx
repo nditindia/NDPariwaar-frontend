@@ -20,13 +20,29 @@ const getInitials = (fullName = "") => {
   return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase();
 };
 
-
+const COLORS = {
+  headerFrom: "#7A3714",
+  headerVia: "#D2691E",
+  headerTo: "#B8860B",
+  heroFrom: "#7A3714",
+  heroVia: "#D2691E",
+  heroTo: "#E8933A",
+  cream: "#FBF3E7",
+  accent: "#C9611F",
+  accentDark: "#7A2E1D",
+  textDark: "#4A2F27",
+  frameBg: "#F4E9D8",
+  frameBorder: "#E8933A",
+  cardBorder: "#EFE2CF",
+  footerFrom: "#8B3A1E",
+  footerTo: "#C9611F",
+};
 
 export default function DirectoryPage() {
   const [filters, setFilters] = useState(Object.fromEntries(FILTER_FIELDS.map((f) => [f.id, ""])));
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [page, setPage] = useState(1);
+  const [pageNumber, setpageNumber] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
   const PAGE_SIZE = 12;
 
@@ -38,7 +54,7 @@ export default function DirectoryPage() {
     try {
       const params = {
         ...filters,
-        page,
+       pageNumber,
         pageSize: PAGE_SIZE,
       };
 
@@ -51,8 +67,8 @@ export default function DirectoryPage() {
 
       setMembers(response?.data || []);
 
-      if (response?.pagination) {
-        setTotalItems(response.pagination.total);
+      if (response) {
+        setTotalItems(response.total);
       }
     } catch (error) {
       console.error(error);
@@ -60,7 +76,7 @@ export default function DirectoryPage() {
     } finally {
       setLoading(false);
     }
-  }, [filters, page]);
+  }, [filters, pageNumber]);
 
   useEffect(() => {
     fetchMembers();
@@ -68,12 +84,12 @@ export default function DirectoryPage() {
 
   const handleChange = (e) => {
     setFilters((prev) => ({ ...prev, [e.target.id]: e.target.value }));
-    setPage(1);
+    setpageNumber(1);
   };
 
   const handleClear = () => {
     setFilters(Object.fromEntries(FILTER_FIELDS.map((f) => [f.id, ""])));
-    setPage(1);
+    setpageNumber(1);
   };
 
   // Client-side filter fallback (when using mock data)
@@ -87,14 +103,14 @@ export default function DirectoryPage() {
         m.profession?.toLowerCase().includes(filters.profession.toLowerCase()))
     );
   });
-  const fetchUserFullDetails = async (userID) => {
-    const res = await api.post(
-      DIRECTORY_ENDPOINTS.userInfo,
-      userID
+  
+const fetchUserFullDetails = async (userID) => {
+    const res = await api.get(
+      `${DIRECTORY_ENDPOINTS.userInfo}?profileUserId=${userID}`
     );
-    console.log(res);
-    selectedMember(res);
-  }
+   // console.log(res);
+    setSelectedMember(res.data?.data);
+  };
 
   function MemberCard({ member }) {
     const initials = getInitials(member.fullName);
@@ -197,20 +213,20 @@ export default function DirectoryPage() {
             {/* Pagination */}
             <div className="flex justify-center items-center gap-4 mt-8">
               <button
-                disabled={page === 1}
-                onClick={() => setPage((p) => p - 1)}
+              // disabled={page === 1}
+                onClick={() => setpageNumber((p) => p - 1)}
                 className="px-3 py-1 border rounded disabled:opacity-50"
               >
                 Prev
               </button>
 
               <span>
-                Page {page} of {totalPages || 1}
+                Page {pageNumber} of {totalPages || 1}
               </span>
 
               <button
-                disabled={page === totalPages || totalPages === 0}
-                onClick={() => setPage((p) => p + 1)}
+               // disabled={page === totalPages || totalPages === 0}
+                onClick={() => setpageNumber((p) => p + 1)}
                 className="px-3 py-1 border rounded disabled:opacity-50"
               >
                 Next
@@ -316,6 +332,17 @@ export default function DirectoryPage() {
           </>
         )}
       </div>
+      <footer
+        style={{
+          background: `linear-gradient(to right, ${COLORS.footerFrom}, ${COLORS.footerTo})`,
+          textAlign: "center",
+          padding: "24px 0",
+        }}
+      >
+        <p style={{ color: "rgba(255,255,255,0.9)", fontSize: 14, margin: 0 }}>
+          © {new Date().getFullYear()} NDIT India (NITI) Team — All rights reserved.
+        </p>
+      </footer>
     </div>
   );
 }

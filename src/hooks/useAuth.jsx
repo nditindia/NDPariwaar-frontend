@@ -71,7 +71,7 @@ useEffect(() => {
 
     setUser(decoded);
   } catch (err) {
-    console.log("Invalid token");
+    //console.log("Invalid token");
 
     localStorage.removeItem("token");
     setUser(null);

@@ -1,0 +1,130 @@
+ { "adhyaksh": [{ "name": "Shri Rajesh badole",
+                  "city": "Kasrawad", 
+                  "phone": "+91 9826565500" }],
+
+    "mahamantri": [
+    {
+      "name": "Shri Sunil Sharma",
+      "city": "Khargone",
+      "phone": "",
+      "designation": "महामंत्री"
+    },
+    {
+      "name": "Shri Mukesh Sharma",
+      "city": "Indore",
+      "phone": "",
+      "designation": "महामंत्री"
+    },
+    {
+      "name": "Shri Ashok Parashar",
+      "city": "Harda",
+      "phone": "",
+      "designation": "महामंत्री"
+    },
+    {
+      "name": "Shri Ashwin Upadhyay",
+      "city": "Dhar",
+      "phone": "",
+      "designation": "महामंत्री"
+    },
+    {
+      "name": "Smt. Anuja Ashwin Bhate",
+      "city": "Khandwa",
+      "phone": "",
+      "designation": "महामंत्री"
+    }
+  ],
+
+    "upadhyaksh": [
+    {
+      "name": "Shri Prafull Sharma",
+      "city": "Indore",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Shankar Billore",
+      "city": "Maheshwar",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Ratandeep Moyde",
+      "city": "Mandleshwar",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Praveen Bhate",
+      "city": "Khargone",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Subhash Keshre",
+      "city": "Khandwa",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Kapil Sharma",
+      "city": "Indore",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Dileep Sharma",
+      "city": "Badwah",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Dileep Gavshinde",
+      "city": "Kasrawad",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Prasoon Garg",
+      "city": "Delhi",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Smt. Anita Rajvaidya",
+      "city": "Bhopal",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Devendra Maltare",
+      "city": "Dhamnod",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Mahesh Badole",
+      "city": "Gandhinagar, Gujarat",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Virendra Chaure",
+      "city": "Pandhana",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Sandeep Parashar",
+      "city": "Harda",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    },
+    {
+      "name": "Shri Sachin Balote",
+      "city": "Timarni",
+      "phone": "",
+      "designation": "उपाध्यक्ष"
+    }
+]
+}

@@ -111,7 +111,7 @@ export default function ResetPassword() {
                 }
             );
 
-            console.log("Reset Password Success:", res.data);
+          //  console.log("Reset Password Success:", res.data);
 
             setDone(true);
         } catch (error) {

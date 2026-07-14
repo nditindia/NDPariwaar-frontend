@@ -29,12 +29,28 @@ const MOCK_EVENTS = [
     image: "/Images/HomePage/MukhyaPandal.JPG",
   },
 ];
-
+const COLORS = {
+  headerFrom: "#7A3714",
+  headerVia: "#D2691E",
+  headerTo: "#B8860B",
+  heroFrom: "#7A3714",
+  heroVia: "#D2691E",
+  heroTo: "#E8933A",
+  cream: "#FBF3E7",
+  accent: "#C9611F",
+  accentDark: "#7A2E1D",
+  textDark: "#4A2F27",
+  frameBg: "#F4E9D8",
+  frameBorder: "#E8933A",
+  cardBorder: "#EFE2CF",
+  footerFrom: "#8B3A1E",
+  footerTo: "#C9611F",
+};
 const MOCK_BUSINESSES = [
   { id: 1, name: "Techrobbers", owner: "Mr. Raghav Billore", category: "IT/Software", city: "Indore", phone: "+91 9876543210" },
-  { id: 2, name: "Careermulya",  owner: "Mr. Rohit Bhutt", category: "Carrer Guidence",      city: "Indore",   phone: "+91 9876543211" },
+  { id: 2, name: "CareerMulya",  owner: "Mr. Rohit Bhatt", category: "Carrer Guidence",      city: "Indore",   phone: "+91 9876543211" },
   { id: 3, name: "IT Solutions",    owner: "Vivek Sharma",      category: "Technology", city: "Indore",   phone: "+91 9876543212" },
-  { id: 4, name: "Trivedi Jewellers",      owner: "Suresh Trivedi",    category: "Retail",     city: "Ujjain",   phone: "+91 9876543213" },
+  { id: 4, name: "Akshay Urjha",  owner: "Akshay Sharma",    category: "Solar & Company",     city: "Indore",   phone: "+91 9826017660" },
 ];
 
 function EventBanner({ events }) {
@@ -123,6 +139,11 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-cream">
+      <div className="bg-purple-600 text-white py-2 overflow-hidden whitespace-nowrap shadow-md">
+  <div className="inline-block animate-marquee font-medium">
+    📢 ND परिवार की वेबसाइट का डेवलपमेंट चल रहा है (शुरुआती चरण) और IT टीम इसे बेहतर बनाने के लिए काम कर रही है। यदि आप को कोई भी प्रश्न या समस्या हो तो Contact Us Tab में आईटी टीम से संपर्क करें
+  </div>
+</div>
       {/* Hero strip */}
       <div
         className="text-center py-8 px-4"
@@ -130,7 +151,7 @@ export default function HomePage() {
       >
         <p className="font-devanagari text-white text-4xl">नर्मदे हर!</p>
         <p className="font-body text-white/90 text-base mt-1">
-          Welcome to Narmadiya Brahmin Samaj — United, Strong, Together
+          नार्मदीय ब्राह्मण समाज में आपका स्वागत है - एकजुट, मजबूत, एक साथ
         </p>
       </div>
 
@@ -177,6 +198,17 @@ export default function HomePage() {
           </div>
         </section>
       </div>
+      <footer
+        style={{
+          background: `linear-gradient(to right, ${COLORS.footerFrom}, ${COLORS.footerTo})`,
+          textAlign: "center",
+          padding: "24px 0",
+        }}
+      >
+        <p style={{ color: "rgba(255,255,255,0.9)", fontSize: 14, margin: 0 }}>
+          © {new Date().getFullYear()} NDIT India (NITI) Team — All rights reserved.
+        </p>
+      </footer>
     </div>
   );
 }

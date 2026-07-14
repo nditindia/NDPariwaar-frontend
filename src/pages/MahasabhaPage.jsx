@@ -6,39 +6,56 @@ const mahasabha = "/Images/MahasabhaRajeshJi.jpg";
 const mahilaMahasabha ="/Images/mahilaShital.jpg";
 import yuvaData from ".././components/YuvaMember.json";
 import mahila from ".././components/Mahila.json";
+import varishth from ".././components/Varishtha.json";
 // ── Mahasabha card definitions ─────────────────────────────────────────────
 const MAHASABHA_TYPES = [
   {
     key: "mahasabha",
-    title: "Mahasabha",
-    subtitle: "मुख्य महासभा",
+    title: " Varishth Mahasabha",
+    subtitle: "वरिष्ठ महासभा",
     description: "The central governing body of Narmadiya Brahmin Samaj",
     icon: `${mahasabha}`,
     gradient: "from-saffron-600 to-gold",
   },
   {
     key: "yuva",
-    title: "Yuva Mahasabha",
-    subtitle: "युवा महासभा",
+    title: "Yuva Mahasabha sangthan",
+    subtitle: "युवा महासभा संगठन",
     description: "Youth wing empowering the next generation",
     icon: `${yuvaImge}`,
     gradient: "from-narmada-600 to-narmada-400",
   },
   {
     key: "mahila",
-    title: "Mahila Mahasabha",
-    subtitle: "महिला महासभा",
+    title: "Mahila Mahasabha sangthan ",
+    subtitle: "महिला महासभा संगठन",
     description: "Women's wing fostering strength and unity",
     icon: `${mahilaMahasabha}`,
     gradient: "from-pink-500 to-rose-400",
   },
 ];
-
+const COLORS = {
+  headerFrom: "#7A3714",
+  headerVia: "#D2691E",
+  headerTo: "#B8860B",
+  heroFrom: "#7A3714",
+  heroVia: "#D2691E",
+  heroTo: "#E8933A",
+  cream: "#FBF3E7",
+  accent: "#C9611F",
+  accentDark: "#7A2E1D",
+  textDark: "#4A2F27",
+  frameBg: "#F4E9D8",
+  frameBorder: "#E8933A",
+  cardBorder: "#EFE2CF",
+  footerFrom: "#8B3A1E",
+  footerTo: "#C9611F",
+};
 // ── Designation definitions — update here when positions change ─────────────
 const DESIGNATIONS = [
   { key: "adhyaksh", label: "Adhyaksh (President)" },
-  { key: "upadhyaksh", label: "Upadhyaksh (Vice President)" },
-  { key: "mahasachiv", label: "Mahasachiv (General Secretary)" },
+   { key: "mahamantri", label: "Mahamantri" },
+  { key: "upadhyaksh", label: "Upadhyaksh" },
   { key: "sachiv", label: "Sachiv (Secretary)" },
   { key: "koshAdhyaksh", label: "Kosh Adhyaksh (Treasurer)" },
   { key: "sanyuktSachiv", label: "Sanyukt Sachiv (Joint Secretary)" },
@@ -47,19 +64,7 @@ const DESIGNATIONS = [
 
 // Mock team data — replaced by API
 const MOCK_TEAMS = {
-  mahasabha: {
-    adhyaksh: [{ name: "Pt. Ramchandra Sharma", city: "Jabalpur", phone: "+91 9111111111" }],
-    upadhyaksh: [{ name: "Ramesh Kumar Mishra", city: "Bhopal", phone: "+91 9111111112" }],
-    mahasachiv: [{ name: "Vivek Pandey", city: "Indore", phone: "+91 9111111113" }],
-    sachiv: [{ name: "Suresh Trivedi", city: "Ujjain", phone: "+91 9111111114" }],
-    koshAdhyaksh: [{ name: "Dinesh Tiwari", city: "Jabalpur", phone: "+91 9111111115" }],
-    sanyuktSachiv: [{ name: "Manoj Dubey", city: "Rewa", phone: "+91 9111111116" }],
-    karyasamiti: [
-      { name: "Anil Shastri", city: "Sagar" },
-      { name: "Prakash Joshi", city: "Mandla" },
-      { name: "Hemant Upadhyay", city: "Katni" },
-    ],
-  },
+  mahasabha: varishth,
   yuva: yuvaData ,
   mahila:mahila ,
 };
@@ -191,8 +196,20 @@ export default function MahasabhaPage() {
           </div>
         </div>
       </div>
-
+  
       {selected && <TeamModal type={selected} onClose={() => setSelected(null)} />}
+
+        <footer
+        style={{
+          background: `linear-gradient(to right, ${COLORS.footerFrom}, ${COLORS.footerTo})`,
+          textAlign: "center",
+          padding: "24px 0",
+        }}
+      >
+        <p style={{ color: "rgba(255,255,255,0.9)", fontSize: 14, margin: 0 }}>
+          © {new Date().getFullYear()} NDIT India (NITI) Team — All rights reserved.
+        </p>
+      </footer>
     </div>
   );
 }

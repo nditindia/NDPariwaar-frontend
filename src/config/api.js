@@ -3,7 +3,8 @@
 //  Change BASE_URL to point to your .NET Core backend
 // ============================================================
 
-export const BASE_URL = "https://api.ndpariwaar.com/api"; // <-- CHANGE THIS
+//export const BASE_URL = "https://jl5c6m8s-44321.inc1.devtunnels.ms/api"; // <-- CHANGE THIS
+  export const BASE_URL = "https://api.ndpariwaar.com/api";
 
 // Auth
 export const AUTH_ENDPOINTS = {
@@ -26,7 +27,8 @@ export const MEMBER_ENDPOINTS = {
 // Directory
 export const DIRECTORY_ENDPOINTS = {
     allUsersProfiles: `${BASE_URL}/dashboard/allUserProfiles`, 
-    userInfo:`${BASE_URL}/dashboard/presonalinfo`
+    //userInfo:`${BASE_URL}/dashboard/presonalinfo`
+    userInfo:`${BASE_URL}/dashboard/personalinfo`
 } 
 // Mahasabha
 export const MAHASABHA_ENDPOINTS = {

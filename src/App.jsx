@@ -14,6 +14,7 @@ import FindJobs from "./pages/FindJobs";
 import Matrimonial from "./pages/Matrimonial";
 import ForgotPassword from "./pages/ForgotPage";
 import ResetPassword from "./pages/ResetPassword";
+import ContactUs from "./pages/ContactUs";
 
 export default function App() {
 
@@ -35,7 +36,7 @@ export default function App() {
           <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
           <Route path="/findjobs" element={<ProtectedRoute><FindJobs /></ProtectedRoute>} />
           <Route path="/matrimonial" element={<ProtectedRoute><Matrimonial /></ProtectedRoute>} />
-
+          <Route path="/contactus" element={<ProtectedRoute><ContactUs/></ProtectedRoute>} />
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
