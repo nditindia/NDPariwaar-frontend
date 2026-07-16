@@ -68,5 +68,7 @@
   { "id": 53, "name": "Student" },
   { "id": 54, "name": "Homemaker" },
   { "id": 55, "name": "Retired" },
-  { "id": 56, "name": "Politician" }
+  { "id": 56, "name": "Politician" },
+  {"id": 57, "name":  "Civil Engineer"},
+  {"id":58,"name":  "Electric Engineer"}
 ]

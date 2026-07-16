@@ -48,7 +48,7 @@ const COLORS = {
 };
 const MOCK_BUSINESSES = [
   { id: 1, name: "Techrobbers", owner: "Mr. Raghav Billore", category: "IT/Software", city: "Indore", phone: "+91 9876543210" },
-  { id: 2, name: "CareerMulya",  owner: "Mr. Rohit Bhatt", category: "Carrer Guidence",      city: "Indore",   phone: "+91 9876543211" },
+  { id: 2, name: "CareerMulya",  owner: "Mr. Rohit Bhatt", category: "Carrer Guidence",      city: "Indore",   phone: "+91 7032659002" },
   { id: 3, name: "IT Solutions",    owner: "Vivek Sharma",      category: "Technology", city: "Indore",   phone: "+91 9876543212" },
   { id: 4, name: "Akshay Urjha",  owner: "Akshay Sharma",    category: "Solar & Company",     city: "Indore",   phone: "+91 9826017660" },
 ];
@@ -139,11 +139,23 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-cream">
-      <div className="bg-purple-600 text-white py-2 overflow-hidden whitespace-nowrap shadow-md">
-  <div className="inline-block animate-marquee font-medium">
-    📢 ND परिवार की वेबसाइट का डेवलपमेंट चल रहा है (शुरुआती चरण) और IT टीम इसे बेहतर बनाने के लिए काम कर रही है। यदि आप को कोई भी प्रश्न या समस्या हो तो Contact Us Tab में आईटी टीम से संपर्क करें
-  </div>
-</div>
+      {/* Notification Marquee Bar */}
+      <div className="bg-purple-600 text-white py-1.5 sm:py-2 overflow-hidden whitespace-nowrap shadow-md">
+        <div className="flex animate-marquee sm:animate-marquee motion-safe:animate-[marquee_14s_linear_infinite] sm:motion-safe:animate-[marquee_20s_linear_infinite]">
+          <span className="font-medium text-xs sm:text-sm md:text-base px-4 shrink-0">
+            📢 ND परिवार की वेबसाइट का डेवलपमेंट चल रहा है (शुरुआती चरण) 
+            और IT टीम इसे बेहतर बनाने के लिए काम कर रही है। 
+            यदि आप को कोई भी प्रश्न या समस्या हो तो Contact Us Tab
+            में आईटी टीम से संपर्क करें
+          </span>
+          <span className="font-medium text-xs sm:text-sm md:text-base px-4 shrink-0">
+            📢 ND परिवार की वेबसाइट का डेवलपमेंट चल रहा है (शुरुआती चरण) 
+            और IT टीम इसे बेहतर बनाने के लिए काम कर रही है। 
+            यदि आप को कोई भी प्रश्न या समस्या हो तो Contact Us Tab
+            में आईटी टीम से संपर्क करें
+          </span>
+        </div>
+      </div>
       {/* Hero strip */}
       <div
         className="text-center py-8 px-4"

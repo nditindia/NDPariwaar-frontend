@@ -4,6 +4,7 @@ import api from "../utils/apiClient";
 import { MEMBER_ENDPOINTS } from "../config/api";
 import { Pencil } from "lucide-react";
 import Professions from "../components/Professions.json";
+import MembershipCard from "../components/MembershipCard";
 
 // ── Profile fields ─────────────────────────────────
 const PROFILE_FIELDS = [
@@ -50,6 +51,7 @@ const INITIAL_FORM = Object.fromEntries(
     f.type === "checkbox" ? false : ""
   ])
 );
+
 const COLORS = {
   headerFrom: "#7A3714",
   headerVia: "#D2691E",
@@ -67,10 +69,11 @@ const COLORS = {
   footerFrom: "#8B3A1E",
   footerTo: "#C9611F",
 };
+
 export default function ProfilePage() {
   const { user, setUser } = useAuth();
   const fileRef = useRef(null);
-
+  const [showCard, setShowCard] = useState(false);
   const [formItem, setFormItem] = useState(INITIAL_FORM);
   const [formErrors, setFormErrors] = useState({});
   const [preview, setPreview] = useState(null);
@@ -138,18 +141,27 @@ export default function ProfilePage() {
           }
         );
 
-        setUser(res.data.data);
+        // Backend response me photoUrl na ho to purani local (base64) photo bachaye rakho
+        const localSaved = localStorage.getItem("mockUser");
+        const localParsed = localSaved ? JSON.parse(localSaved) : null;
+
+        const mergedUser = {
+          ...res.data.data,
+          photoUrl: res.data.data?.photoUrl || localParsed?.photoUrl || null,
+        };
+
+        setUser(mergedUser);
 
         setFormItem({
           ...INITIAL_FORM,
-          ...res.data.data
+          ...mergedUser
         });
 
-        if (res.data.data?.photoUrl) {
-          setPreview(res.data.data.photoUrl);
+        if (mergedUser.photoUrl) {
+          setPreview(mergedUser.photoUrl);
         }
 
-        localStorage.setItem("mockUser", JSON.stringify(res.data.data));
+        localStorage.setItem("mockUser", JSON.stringify(mergedUser));
       } catch (err) {
         const local = localStorage.getItem("mockUser");
 
@@ -160,6 +172,10 @@ export default function ProfilePage() {
             ...INITIAL_FORM,
             ...parsed
           });
+
+          if (parsed.photoUrl) {
+            setPreview(parsed.photoUrl);
+          }
         }
       }
     };
@@ -177,12 +193,34 @@ export default function ProfilePage() {
     }));
   };
 
-  // File preview
+  // File preview + save as base64 (localStorage me persist rahega)
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setPreview(URL.createObjectURL(file));
+    if (file.size > 1024 * 1024) {
+      setError("Photo size should be under 1MB.");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const base64String = reader.result;
+      setPreview(base64String);
+      setError("");
+
+      // Turant localStorage me bhi save kar do taaki refresh pe na jaye
+      const updatedUser = { ...user, photoUrl: base64String };
+      setUser(updatedUser);
+      localStorage.setItem("mockUser", JSON.stringify(updatedUser));
+    };
+
+    reader.onerror = () => {
+      setError("Failed to read image file.");
+    };
+
+    reader.readAsDataURL(file);
   };
 
   // Validation
@@ -218,29 +256,22 @@ export default function ProfilePage() {
     return errors;
   };
 
-  // Upload photo
-  const handlePhotoUpload = async () => {
-    const file = fileRef.current?.files?.[0];
+  // Save photo locally only (no backend call)
+  const handlePhotoUpload = () => {
+    if (!preview) {
+      setError("Please select a photo first.");
+      return null;
+    }
 
-    if (!file) return null;
+    const updatedUser = { ...user, photoUrl: preview };
 
-    const fd = new FormData();
-    fd.append("profileimage", file);
+    setUser(updatedUser);
+    localStorage.setItem("mockUser", JSON.stringify(updatedUser));
 
-    const token = localStorage.getItem("token");
+    setSuccess("Profile image saved locally!");
+    setError("");
 
-    const res = await api.post(
-      MEMBER_ENDPOINTS.uploadPic,
-      fd,
-      {
-        headers: {
-          "Content-Type": "multipart/form-data",
-          Authorization: `Bearer ${token}`
-        }
-      }
-    );
-
-    return res.data?.data?.profileImageUrl || null;
+    return preview;
   };
 
   // Submit
@@ -262,10 +293,9 @@ export default function ProfilePage() {
     try {
       let updatedUser = { ...user, ...formItem };
 
-      if (fileRef.current?.files?.[0]) {
-        const photoUrl = await handlePhotoUpload();
-
-        if (photoUrl) updatedUser.photoUrl = photoUrl;
+      // Photo ab sirf local (base64) me save hoti hai, backend upload nahi hota
+      if (preview) {
+        updatedUser.photoUrl = preview;
       }
 
       const token = localStorage.getItem("token");
@@ -282,6 +312,11 @@ export default function ProfilePage() {
       );
 
       updatedUser = { ...updatedUser, ...res.data };
+
+      // Agar backend response me photoUrl khali aaye to local preview wali photo bani rahe
+      if (!updatedUser.photoUrl && preview) {
+        updatedUser.photoUrl = preview;
+      }
 
       setUser(updatedUser);
 
@@ -374,6 +409,14 @@ export default function ProfilePage() {
             className="mt-4 bg-saffron-500 hover:bg-saffron-600 text-white px-5 py-2 rounded-xl shadow"
           >
             Update Profile Image
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowCard(true)}
+            className="mt-3 ml-3 bg-narmada-600 hover:bg-narmada-700 text-white px-5 py-2 rounded-xl shadow"
+          >
+            Download Certificate
           </button>
         </div>
 
@@ -512,7 +555,23 @@ export default function ProfilePage() {
           </button>
 
         </form>
+
+        {showCard && (
+          <MembershipCard
+            profile={{
+              photoUrl: preview || user?.photoUrl,
+              fullName: `${formItem.firstName} ${formItem.lastName}`.trim(),
+              presentCity: formItem.city,
+              gotra: formItem.goutra,
+              profession: formItem.profession,
+              nativePlace: formItem.nativePlace,
+              phone: formItem.phone,
+            }}
+            onClose={() => setShowCard(false)}
+          />
+        )}
       </div>
+
       <footer
         style={{
           background: `linear-gradient(to right, ${COLORS.footerFrom}, ${COLORS.footerTo})`,
