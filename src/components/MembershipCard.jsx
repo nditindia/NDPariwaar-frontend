@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { User, MapPin, Users, Briefcase, Phone, Download, X } from "lucide-react";
-
+//const narmadaImage = "/Images/NarmadajiImage1.jpeg";
 export default function MembershipCard({ profile, onClose }) {
   const cardRef = useRef(null);
   const [downloading, setDownloading] = useState(false);
@@ -27,8 +27,8 @@ export default function MembershipCard({ profile, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl p-5 sm:p-6 max-w-2xl w-full relative">
+    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl shadow-2xl p-4 sm:p-6 w-full max-w-2xl relative my-4">
         {/* Close */}
         <button
           onClick={onClose}
@@ -37,83 +37,172 @@ export default function MembershipCard({ profile, onClose }) {
           <X size={22} />
         </button>
 
-        <h2 className="font-display text-xl font-bold text-center text-saffron-800 mb-4">
+        <h2 className="font-display text-lg sm:text-xl font-bold text-center text-saffron-800 mb-4">
           Your Membership Card
         </h2>
 
         <div className="flex flex-col items-center gap-5">
-          {/* ---- CARD ---- */}
           <div
             ref={cardRef}
-            className="relative w-full sm:w-[600px] rounded-2xl overflow-hidden border-4 border-saffron-600 shadow-xl bg-gradient-to-br from-saffron-50 via-saffron-100 to-saffron-200 font-body p-5"
+            className="
+    relative
+    w-full
+    max-w-[520px]
+    min-h-[560px]
+    rounded-[24px] sm:rounded-[30px]
+    overflow-hidden
+    border-[3px] sm:border-[4px]
+    border-orange-600
+    bg-gradient-to-br
+    from-orange-50
+    via-yellow-50
+    to-orange-100
+    shadow-2xl
+    p-4 sm:p-6
+  "
           >
-            <div className="absolute inset-2 border-2 border-gold rounded-xl pointer-events-none z-20"></div>
+            {/* Inner Border */}
+            <div className="absolute inset-2 sm:inset-3 rounded-[20px] sm:rounded-[24px] border-2 border-yellow-500 pointer-events-none"></div>
 
-            {/* ---- Maa Narmada image - top right corner ---- */}
-            <img
-              src="/images/maa-narmada.jpg"
-              alt="Maa Narmada"
-              crossOrigin="anonymous"
-              className="absolute top-3 right-3 w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-3 border-gold shadow-md z-10"
-            />
+            {/* ================= HEADER ================= */}
 
-            {/* Header */}
-            <div className="relative text-center mb-4">
-              <h1 className="font-devanagari text-lg font-bold text-saffron-800 leading-tight">
-                अखिल भारतीय
-              </h1>
-              <h2 className="font-devanagari text-xl font-extrabold text-saffron-900 leading-tight">
-                नार्मदीय ब्राह्मण समाज
-              </h2>
-              <span className="inline-block mt-2 px-4 py-1 rounded-full bg-saffron-600 text-white text-xs font-semibold tracking-wide shadow">
-                सदस्यता कार्ड
-              </span>
+            <div className="relative flex flex-col items-center justify-center mb-6 sm:mb-8">
+
+              {/* Maa Narmada */}
+
+              <div className="absolute left-0 top-0">
+                <img
+                  src="/images/NarmadajiImage1.jpeg"
+                  alt="Maa Narmada"
+                  crossOrigin="anonymous"
+                  className="
+          w-16 h-16
+          sm:w-24 sm:h-24
+          rounded-full
+          border-4 border-yellow-600
+          object-cover
+          shadow-xl
+        "
+                />
+              </div>
+
+              <div className="text-center px-10 sm:px-0">
+
+                <h2 className="font-devanagari text-base sm:text-xl font-bold text-orange-900">
+                  अखिल भारतीय
+                </h2>
+
+                <h1 className="font-devanagari text-xl sm:text-3xl font-extrabold text-orange-950 leading-tight">
+                  नार्मदीय ब्राह्मण समाज
+                </h1>
+
+                <div className="mt-3">
+                  <span className="inline-block px-4 sm:px-6 py-2 rounded-full bg-gradient-to-r from-orange-600 to-orange-700 text-white text-xs sm:text-sm font-semibold shadow-lg">
+                    सदस्यता कार्ड
+                  </span>
+                </div>
+
+              </div>
+
             </div>
 
-            {/* Body */}
-            <div className="relative flex gap-4">
-              {/* User Photo */}
-              <div className="shrink-0">
-                <div className="w-24 h-28 rounded-lg overflow-hidden border-2 border-gold bg-white shadow">
+            {/* ================= BODY ================= */}
+
+            <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
+
+              {/* Member Photo */}
+
+              <div className="flex-shrink-0">
+
+                <div
+                  className="
+          w-32 h-40
+          sm:w-36 sm:h-48
+          md:w-40 md:h-52
+          rounded-2xl
+          overflow-hidden
+          border-4 border-yellow-600
+          bg-white
+          shadow-xl
+        "
+                >
                   {profile.photoUrl ? (
                     <img
                       src={profile.photoUrl}
                       alt={profile.fullName}
-                      className="w-full h-full object-cover"
                       crossOrigin="anonymous"
+                      className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-saffron-400">
-                      <User size={36} />
+                    <div className="w-full h-full flex items-center justify-center text-orange-400">
+                      <User size={60} />
                     </div>
                   )}
                 </div>
+
               </div>
 
               {/* Details */}
-              <div className="flex-1 space-y-1.5 text-xs sm:text-sm">
-                <DetailRow icon={<User size={13} />} label="नाम" value={profile.fullName} />
-                <DetailRow icon={<MapPin size={13} />} label="वर्तमान शहर" value={profile.presentCity} />
-                <DetailRow icon={<Users size={13} />} label="गोत्र" value={profile.gotra} />
-                <DetailRow icon={<Briefcase size={13} />} label="व्यवसाय" value={profile.profession} />
-                <DetailRow icon={<MapPin size={13} />} label="मूल निवास" value={profile.nativePlace} />
-                <DetailRow icon={<Phone size={13} />} label="फ़ोन" value={profile.phone} />
+
+              <div className="flex-1 w-full flex flex-col gap-3">
+
+                <DetailRow
+                  icon={<User size={16} />}
+                  label="नाम"
+                  value={profile.fullName}
+                />
+
+                <DetailRow
+                  icon={<MapPin size={16} />}
+                  label="वर्तमान शहर"
+                  value={profile.presentCity}
+                />
+
+                <DetailRow
+                  icon={<Users size={16} />}
+                  label="गोत्र"
+                  value={profile.gotra}
+                />
+
+                <DetailRow
+                  icon={<Briefcase size={16} />}
+                  label="व्यवसाय"
+                  value={profile.profession}
+                />
+
+                <DetailRow
+                  icon={<MapPin size={16} />}
+                  label="मूल निवास"
+                  value={profile.nativePlace}
+                />
+
+                <DetailRow
+                  icon={<Phone size={16} />}
+                  label="फ़ोन"
+                  value={profile.phone}
+                />
+
               </div>
+
             </div>
 
-            {/* Footer */}
-            <div className="relative mt-4 pt-2 border-t border-gold/50 text-center">
-              <p className="font-devanagari text-[10px] text-saffron-800 font-medium">
-                नर्मदा परिक्रमा, हमारी पहचान – एकता, सेवा, संस्कार और सम्मान
-              </p>
+            {/* ================= FOOTER ================= */}
+
+            <div className="mt-6 sm:mt-8 pt-4 border-t border-orange-300">
+
+              <div className="bg-gradient-to-r from-orange-600 to-orange-700 rounded-lg py-2 px-3 text-center text-[10px] sm:text-xs font-semibold text-white shadow">
+                नर्मदा परिक्रमा • हमारी पहचान • एकता • सेवा • संस्कार • सम्मान
+              </div>
+
             </div>
+
           </div>
 
-          {/* ---- DOWNLOAD BUTTON ---- */}
+          {/* Download Button */}
           <button
             onClick={handleDownload}
             disabled={downloading}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-narmada-600 hover:bg-narmada-700 text-white font-medium shadow-md transition disabled:opacity-60"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-narmada-600 hover:bg-narmada-700 text-white font-medium shadow-md transition disabled:opacity-60"
           >
             <Download size={18} />
             {downloading ? "तैयार हो रहा है..." : "Download Certificate"}

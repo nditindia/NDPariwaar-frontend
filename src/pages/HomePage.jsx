@@ -1,9 +1,38 @@
 import React, { useState, useEffect } from "react";
 import api from "../utils/apiClient";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 import { EVENT_ENDPOINTS, BUSINESS_ENDPOINTS } from "../config/api";
+import EmergencyButton from "./EmergencyButton";
+import EmergencyPopup from "./EmergencyPopup";
 const bhoomiPujan = "/Images/HomePage/BhoomiPujan.png";
-// ── Mock data — replaced by API when backend is ready ─────────────────────
+const omkarji = "/Images/Omkarji.jpeg";
 const MOCK_EVENTS = [
+  {
+    id: 1,
+    title: "Ujjain Niyukti Patra Samaroh",
+    date: "2026-07-12",
+    location: "Ujjain, MP",
+    description: "Youth wing annual convention with workshops on career and community leadership.",
+    image: "/Images/Ujjain1.jpeg",
+  },
+  {
+    id: 2,
+    title: "Ujjain Niyukti Patra Samaroh",
+    date: "2026-07-12",
+    location: "Ujjain, MP",
+    description: "Youth wing annual convention with workshops on career and community leadership.",
+    image: "/Images/Ujjain2.jpeg",
+  },
+  {
+    id: 3,
+    title: "Ujjain Niyukti Patra Samaroh",
+    date: "2026-07-12",
+    location: "Ujjain, MP",
+    description: "Youth wing annual convention with workshops on career and community leadership.",
+    image: "/Images/Ujjain3.jpeg",
+  },
   {
     id: 1,
     title: "Samagam Bhumi Pujan",
@@ -47,10 +76,13 @@ const COLORS = {
   footerTo: "#C9611F",
 };
 const MOCK_BUSINESSES = [
-  { id: 1, name: "Techrobbers", owner: "Mr. Raghav Billore", category: "IT/Software", city: "Indore", phone: "+91 9876543210" },
-  { id: 2, name: "CareerMulya",  owner: "Mr. Rohit Bhatt", category: "Carrer Guidence",      city: "Indore",   phone: "+91 7032659002" },
-  { id: 3, name: "IT Solutions",    owner: "Vivek Sharma",      category: "Technology", city: "Indore",   phone: "+91 9876543212" },
-  { id: 4, name: "Akshay Urjha",  owner: "Akshay Sharma",    category: "Solar & Company",     city: "Indore",   phone: "+91 9826017660" },
+  { id: 1, name: "Techrobbers", owner: "Mr. Raghav Billore", category: "IT/Software", city: "Indore", phone: "+91 9575586711" },
+  { id: 2, name: "CareerMulya", owner: "Mr. Rohit Bhatt", category: "Carrer Guidence", city: "Indore", phone: "+91 7032659002" },
+  { id: 3, name: "Chartered Accountancy Services", owner: " CA Utkarsh Sohni", category: "Chartered Accountant", city: "Indore", phone: "+91 9425046440" },
+  // { id: 4, name: "IT Solutions", owner: "Vivek Sharma", category: "Technology", city: "Indore", phone: "+91 9876543212" },
+  // { id: 5, name: "Akshay Urjha", owner: "Akshay Sharma", category: "Solar & Company", city: "Indore", phone: "+91 9826017660" },
+  { id: 5, name: "Pearl Eye Care Clinic", owner: "Dr. Garima Sohni", category: "Ophthalmologist", city: "Indore", phone: "+91 7389621159" },
+
 ];
 
 function EventBanner({ events }) {
@@ -91,24 +123,37 @@ function EventBanner({ events }) {
     </div>
   );
 }
-
 function BusinessCard({ biz }) {
   return (
-    <div className="bg-white rounded-xl shadow-md p-5 border border-saffron-100 hover:shadow-lg hover:-translate-y-0.5 transition-all">
-      <div className="flex items-start justify-between">
-        <div>
-          <span className="text-xs font-body bg-narmada-100 text-narmada-700 px-2 py-0.5 rounded-full">
-            {biz.category}
-          </span>
-          <h3 className="font-display font-bold text-gray-800 mt-2">{biz.name}</h3>
-          <p className="font-body text-sm text-gray-500 mt-0.5">by {biz.owner}</p>
+    <div className="bg-white rounded-xl shadow-md border border-orange-100 hover:shadow-lg transition-all duration-300 p-5 h-[220px] flex flex-col justify-between">
+      <div>
+        <div className="flex items-start justify-between">
+          <div>
+            <span className="inline-block bg-orange-100 text-orange-700 text-xs px-2 py-1 rounded-full">
+              {biz.category}
+            </span>
+
+            <h3 className="text-lg font-bold text-gray-800 mt-3">
+              {biz.name}
+            </h3>
+
+            <p className="text-sm text-gray-500">
+              By {biz.owner}
+            </p>
+          </div>
+
+          <span className="text-3xl">🏢</span>
         </div>
-        <span className="text-2xl">🏢</span>
       </div>
-      <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-body text-gray-500">
-        <span>📍 {biz.city}</span>
-        <a href={`tel:${biz.phone}`} className="text-saffron-600 font-semibold hover:underline">
-          {biz.phone}
+
+      <div className="border-t pt-3 mt-4 text-sm text-gray-600">
+        <div>📍 {biz.city}</div>
+
+        <a
+          href={`tel:${biz.phone}`}
+          className="text-orange-600 font-semibold hover:underline"
+        >
+          📞 {biz.phone}
         </a>
       </div>
     </div>
@@ -116,24 +161,25 @@ function BusinessCard({ biz }) {
 }
 
 export default function HomePage() {
-  const [events,     setEvents]     = useState(MOCK_EVENTS);
+  const [events, setEvents] = useState(MOCK_EVENTS);
   const [businesses, setBusinesses] = useState(MOCK_BUSINESSES);
-  const [loadingEv,  setLoadingEv]  = useState(false);
+  const [loadingEv, setLoadingEv] = useState(false);
   const [loadingBiz, setLoadingBiz] = useState(false);
+  const [showEmergency, setShowEmergency] = useState(false);
 
   useEffect(() => {
     // Fetch real events
     setLoadingEv(true);
     api.get(EVENT_ENDPOINTS.upcoming)
       .then((r) => { if (r.data?.length) setEvents(r.data); })
-      .catch(() => {}) // fallback to mock
+      .catch(() => { }) // fallback to mock
       .finally(() => setLoadingEv(false));
 
     // Fetch real businesses
     setLoadingBiz(true);
     api.get(BUSINESS_ENDPOINTS.list)
       .then((r) => { if (r.data?.length) setBusinesses(r.data); })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setLoadingBiz(false));
   }, []);
 
@@ -143,14 +189,14 @@ export default function HomePage() {
       <div className="bg-purple-600 text-white py-1.5 sm:py-2 overflow-hidden whitespace-nowrap shadow-md">
         <div className="flex animate-marquee sm:animate-marquee motion-safe:animate-[marquee_14s_linear_infinite] sm:motion-safe:animate-[marquee_20s_linear_infinite]">
           <span className="font-medium text-xs sm:text-sm md:text-base px-4 shrink-0">
-            📢 ND परिवार की वेबसाइट का डेवलपमेंट चल रहा है (शुरुआती चरण) 
-            और IT टीम इसे बेहतर बनाने के लिए काम कर रही है। 
+            📢 ND परिवार की वेबसाइट का डेवलपमेंट चल रहा है (शुरुआती चरण)
+            और IT टीम इसे बेहतर बनाने के लिए काम कर रही है।
             यदि आप को कोई भी प्रश्न या समस्या हो तो Contact Us Tab
             में आईटी टीम से संपर्क करें
           </span>
           <span className="font-medium text-xs sm:text-sm md:text-base px-4 shrink-0">
-            📢 ND परिवार की वेबसाइट का डेवलपमेंट चल रहा है (शुरुआती चरण) 
-            और IT टीम इसे बेहतर बनाने के लिए काम कर रही है। 
+            📢 ND परिवार की वेबसाइट का डेवलपमेंट चल रहा है (शुरुआती चरण)
+            और IT टीम इसे बेहतर बनाने के लिए काम कर रही है।
             यदि आप को कोई भी प्रश्न या समस्या हो तो Contact Us Tab
             में आईटी टीम से संपर्क करें
           </span>
@@ -187,7 +233,7 @@ export default function HomePage() {
           </h2>
           {loadingBiz ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {[1,2,3,4].map((x) => <div key={x} className="h-36 bg-gray-100 rounded-xl animate-pulse" />)}
+              {[1, 2, 3, 4].map((x) => <div key={x} className="h-36 bg-gray-100 rounded-xl animate-pulse" />)}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -199,7 +245,7 @@ export default function HomePage() {
         {/* Narmada image block */}
         <section className="rounded-2xl overflow-hidden relative h-48 shadow-lg">
           <img
-            src="https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?w=1200&h=400&fit=crop"
+            src={omkarji}
             alt="Maa Narmada"
             className="w-full h-full object-cover"
           />
@@ -221,6 +267,18 @@ export default function HomePage() {
           © {new Date().getFullYear()} NDIT India (NITI) Team — All rights reserved.
         </p>
       </footer>
+      <>
+        <EmergencyButton
+          onClick={() => setShowEmergency(true)}
+        />
+
+        {showEmergency && (
+          <EmergencyPopup
+            isOpen={showEmergency}
+            onClose={() => setShowEmergency(false)}
+          />
+        )}
+      </>
     </div>
   );
 }

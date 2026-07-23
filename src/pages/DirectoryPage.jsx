@@ -2,11 +2,24 @@ import React, { useState, useEffect, useCallback } from "react";
 import api from "../utils/apiClient";
 import { DIRECTORY_ENDPOINTS, MEMBER_ENDPOINTS } from "../config/api";
 import Professions from ".././components/Professions.json";
+// Hindi + English sorting
+const collator = new Intl.Collator(["hi-IN", "en-IN"], {
+  usage: "sort",
+  sensitivity: "base",
+  numeric: true,
+  ignorePunctuation: true,
+});
 
+const normalize = (text = "") =>
+  text
+    .toString()
+    .trim()
+    .toLowerCase()
+    .normalize("NFC");
 
 // ── Search filter fields — add more filters here easily ─────────────────────
 const FILTER_FIELDS = [
-  { id: "name", label: "Name", type: "text", placeholder: "Search by name…" },
+  { id: "searchString", label: "Name", type: "text", placeholder: "Search by name…" },
   { id: "city", label: "City", type: "text", placeholder: "e.g. Jabalpur" },
   { id: "profession", label: "Profession", type: "select", },
 ];
@@ -68,7 +81,7 @@ export default function DirectoryPage() {
       setMembers(response?.data || []);
 
       if (response) {
-        setTotalItems(response.total);
+        setTotalItems(response.totalRecords);
       }
     } catch (error) {
       console.error(error);
@@ -78,14 +91,24 @@ export default function DirectoryPage() {
     }
   }, [filters, pageNumber]);
 
-  useEffect(() => {
+ useEffect(() => {
+  const timer = setTimeout(() => {
     fetchMembers();
-  }, [fetchMembers]);
+  }, 300);
 
-  const handleChange = (e) => {
-    setFilters((prev) => ({ ...prev, [e.target.id]: e.target.value }));
-    setpageNumber(1);
-  };
+  return () => clearTimeout(timer);
+}, [fetchMembers]);
+
+ const handleChange = (e) => {
+  const { id, value } = e.target;
+
+  setFilters((prev) => ({
+    ...prev,
+    [id]: value,
+  }));
+
+  setpageNumber(1);
+};
 
   const handleClear = () => {
     setFilters(Object.fromEntries(FILTER_FIELDS.map((f) => [f.id, ""])));
@@ -93,16 +116,20 @@ export default function DirectoryPage() {
   };
 
   // Client-side filter fallback (when using mock data)
-  const displayed = (members || []).filter((m) => {
+const displayed = [...members]
+  .filter((m) => {
     return (
-      (!filters.name ||
-        m.fullName.toLowerCase().includes(filters.name.toLowerCase())) &&
+      (!filters.searchString ||
+        normalize(m.fullName).includes(normalize(filters.searchString))) &&
       (!filters.city ||
-        m.city?.toLowerCase().includes(filters.city.toLowerCase())) &&
+        normalize(m.city ?? "").includes(normalize(filters.city))) &&
       (!filters.profession ||
-        m.profession?.toLowerCase().includes(filters.profession.toLowerCase()))
+        normalize(m.profession ?? "").includes(normalize(filters.profession)))
     );
-  });
+  })
+  .sort((a, b) =>
+    collator.compare(a.fullName ?? "", b.fullName ?? "")
+  );
   
 const fetchUserFullDetails = async (userID) => {
     const res = await api.get(
@@ -165,7 +192,7 @@ const fetchUserFullDetails = async (userID) => {
                     <option value="">All Professions</option>
                     {Professions
                       .slice() // avoid mutating original array
-                      .sort((a, b) => a.name.localeCompare(b.name))
+                      .sort((a, b) => collator.compare(a.name, b.name))
                       .map((p) => (
                         <option key={p.id} value={p.name}>
                           {p.name}
@@ -206,7 +233,7 @@ const fetchUserFullDetails = async (userID) => {
           </div>
         ) : (
           <>
-            <p className="font-body text-sm text-gray-500 mb-3">{members.length} member(s) found</p>
+            <p className="font-body text-sm text-gray-500 mb-3">{totalItems} member(s) found</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {displayed.map((m) => <MemberCard key={m.id} member={m} />)}
             </div>

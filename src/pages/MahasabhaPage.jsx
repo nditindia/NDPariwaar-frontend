@@ -3,7 +3,8 @@ import api from "../utils/apiClient";
 import { MAHASABHA_ENDPOINTS } from "../config/api";
 const yuvaImge = "/Images/yuvaPrabal.jpg";
 const mahasabha = "/Images/MahasabhaRajeshJi.jpg";
-const mahilaMahasabha ="/Images/mahilaShital.jpg";
+const mahilaMahasabha = "/Images/mahilaShital.jpg";
+const omkarji = "/Images/Omkarji.jpeg"
 import yuvaData from ".././components/YuvaMember.json";
 import mahila from ".././components/Mahila.json";
 import varishth from ".././components/Varishtha.json";
@@ -19,16 +20,16 @@ const MAHASABHA_TYPES = [
   },
   {
     key: "yuva",
-    title: "Yuva Mahasabha sangthan",
-    subtitle: "युवा महासभा संगठन",
+    title: "Yuva Mahasabha",
+    subtitle: "युवा महासभा",
     description: "Youth wing empowering the next generation",
     icon: `${yuvaImge}`,
     gradient: "from-narmada-600 to-narmada-400",
   },
   {
     key: "mahila",
-    title: "Mahila Mahasabha sangthan ",
-    subtitle: "महिला महासभा संगठन",
+    title: "Mahila Mahasabha",
+    subtitle: "महिला महासभा",
     description: "Women's wing fostering strength and unity",
     icon: `${mahilaMahasabha}`,
     gradient: "from-pink-500 to-rose-400",
@@ -54,7 +55,7 @@ const COLORS = {
 // ── Designation definitions — update here when positions change ─────────────
 const DESIGNATIONS = [
   { key: "adhyaksh", label: "Adhyaksh (President)" },
-   { key: "mahamantri", label: "Mahamantri" },
+  { key: "mahamantri", label: "Mahamantri" },
   { key: "upadhyaksh", label: "Upadhyaksh" },
   { key: "sachiv", label: "Sachiv (Secretary)" },
   { key: "koshAdhyaksh", label: "Kosh Adhyaksh (Treasurer)" },
@@ -65,8 +66,8 @@ const DESIGNATIONS = [
 // Mock team data — replaced by API
 const MOCK_TEAMS = {
   mahasabha: varishth,
-  yuva: yuvaData ,
-  mahila:mahila ,
+  yuva: yuvaData,
+  mahila: mahila,
 };
 
 function TeamModal({ type, onClose }) {
@@ -187,7 +188,7 @@ export default function MahasabhaPage() {
         {/* Narmada image */}
         <div className="mt-12 rounded-2xl overflow-hidden relative h-40 shadow-lg">
           <img
-            src="https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?w=1200&h=300&fit=crop"
+            src={omkarji}
             alt="Maa Narmada"
             className="w-full h-full object-cover"
           />
@@ -196,10 +197,10 @@ export default function MahasabhaPage() {
           </div>
         </div>
       </div>
-  
+
       {selected && <TeamModal type={selected} onClose={() => setSelected(null)} />}
 
-        <footer
+      <footer
         style={{
           background: `linear-gradient(to right, ${COLORS.footerFrom}, ${COLORS.footerTo})`,
           textAlign: "center",
