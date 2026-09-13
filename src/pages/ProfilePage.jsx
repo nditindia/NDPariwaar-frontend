@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useAuth } from "../hooks/useAuth";
 import api from "../utils/apiClient";
-import { MEMBER_ENDPOINTS } from "../config/api";
+import { BASE_URL, MEMBER_ENDPOINTS } from "../config/api";
 import { Pencil } from "lucide-react";
 import Professions from "../components/Professions.json";
 import MembershipCard from "../components/MembershipCard";
@@ -77,18 +77,45 @@ export default function ProfilePage() {
   const [formItem, setFormItem] = useState(INITIAL_FORM);
   const [formErrors, setFormErrors] = useState({});
   const [preview, setPreview] = useState(null);
+  const [selectedImageFile, setSelectedImageFile] = useState(null);
 
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
+  const getProfileImageUrl = (data, fallback = "") => {
+    const imageData = data?.data || data || {};
+    const imagePath =
+      imageData.photoUrl ||
+      imageData.profileImageUrl ||
+      imageData.profileImage ||
+      imageData.profileimage ||
+      imageData.avatarUrl ||
+      fallback;
+
+    if (!imagePath || imagePath.startsWith("data:") || imagePath.startsWith("blob:")) {
+      return imagePath;
+    }
+
+    if (/^https?:\/\//i.test(imagePath)) {
+      return imagePath;
+    }
+
+    const normalizedPath = imagePath.replace(/\\/g, "/").replace(/^\/+/, "");
+    const backendOrigin = BASE_URL.replace(/\/api\/?$/, "");
+
+    return `${backendOrigin}/${normalizedPath}`;
+  };
+
   const mapFormToApi = (formItem, user) => {
+    const profileImageUrl = getProfileImageUrl(user);
+
     return {
       firstName: formItem.firstName,
       lastName: formItem.lastName,
       goutra: formItem.goutra || "",
 
-      profileImageUrl: user?.photoUrl || "",
+      profileImageUrl,
 
       profession: formItem.profession || "",
       nativePlace: formItem.nativePlace || "",
@@ -123,7 +150,7 @@ export default function ProfilePage() {
       businessName: formItem.businessName || "",
       businessType: formItem.businessType || "",
 
-      avatarUrl: ""
+      avatarUrl: profileImageUrl
     };
   };
 
@@ -145,9 +172,13 @@ export default function ProfilePage() {
         const localSaved = localStorage.getItem("mockUser");
         const localParsed = localSaved ? JSON.parse(localSaved) : null;
 
+        const responseUser = res.data.data || {};
+        const photoUrl = getProfileImageUrl(responseUser, localParsed?.photoUrl || null);
         const mergedUser = {
-          ...res.data.data,
-          photoUrl: res.data.data?.photoUrl || localParsed?.photoUrl || null,
+          ...responseUser,
+          photoUrl,
+          profileImage: photoUrl,
+          profileimage: photoUrl,
         };
 
         setUser(mergedUser);
@@ -173,8 +204,10 @@ export default function ProfilePage() {
             ...parsed
           });
 
-          if (parsed.photoUrl) {
-            setPreview(parsed.photoUrl);
+          const photoUrl = getProfileImageUrl(parsed);
+
+          if (photoUrl) {
+            setPreview(photoUrl);
           }
         }
       }
@@ -195,13 +228,31 @@ export default function ProfilePage() {
 
   // File preview + save as base64 (localStorage me persist rahega)
   const handleFileChange = (e) => {
+    if (e.target.files?.length > 1) {
+      setSelectedImageFile(null);
+      e.target.value = "";
+      setError("Please select only one image at a time.");
+      return;
+    }
+
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (!file.type.startsWith("image/")) {
+      setSelectedImageFile(null);
+      e.target.value = "";
+      setError("Please select a valid image file.");
+      return;
+    }
+
     if (file.size > 1024 * 1024) {
+      setSelectedImageFile(null);
+      e.target.value = "";
       setError("Photo size should be under 1MB.");
       return;
     }
+
+    setSelectedImageFile(file);
 
     const reader = new FileReader();
 
@@ -210,7 +261,6 @@ export default function ProfilePage() {
       setPreview(base64String);
       setError("");
 
-      // Turant localStorage me bhi save kar do taaki refresh pe na jaye
       const updatedUser = { ...user, photoUrl: base64String };
       setUser(updatedUser);
       localStorage.setItem("mockUser", JSON.stringify(updatedUser));
@@ -256,22 +306,66 @@ export default function ProfilePage() {
     return errors;
   };
 
-  // Save photo locally only (no backend call)
-  const handlePhotoUpload = () => {
-    if (!preview) {
+  // Save profile photo (updates backend & local storage)
+  const handlePhotoUpload = async () => {
+    if (!selectedImageFile) {
       setError("Please select a photo first.");
       return null;
     }
 
-    const updatedUser = { ...user, photoUrl: preview };
-
-    setUser(updatedUser);
-    localStorage.setItem("mockUser", JSON.stringify(updatedUser));
-
-    setSuccess("Profile image saved locally!");
+    setSaving(true);
     setError("");
+    setSuccess("");
 
-    return preview;
+    try {
+      const payload = new FormData();
+      payload.append("profileimage", selectedImageFile);
+
+      const res = await api.post(
+        MEMBER_ENDPOINTS.uploadPic,
+        payload,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data"
+          }
+        }
+      );
+
+      const photoUrl = getProfileImageUrl(res.data, preview);
+      const updatedUser = {
+        ...user,
+        photoUrl,
+        profileImage: photoUrl,
+        profileimage: photoUrl,
+      };
+
+      setUser(updatedUser);
+      setPreview(photoUrl);
+      setSelectedImageFile(null);
+      localStorage.setItem("mockUser", JSON.stringify(updatedUser));
+
+      setSuccess("Profile image saved successfully!");
+      setError("");
+
+      return updatedUser.photoUrl;
+    } catch (err) {
+      console.error("Photo upload error:", err);
+
+      // Save locally if API request fails so user changes are not lost
+      const updatedUser = {
+        ...user,
+        photoUrl: preview,
+      };
+      setUser(updatedUser);
+      localStorage.setItem("mockUser", JSON.stringify(updatedUser));
+
+      setSuccess("Profile image saved locally.");
+      setError("");
+
+      return updatedUser.photoUrl;
+    } finally {
+      setSaving(false);
+    }
   };
 
   // Submit
@@ -400,15 +494,18 @@ export default function ProfilePage() {
               ref={fileRef}
               onChange={handleFileChange}
               className="hidden"
-              accept="image/*"
+              accept="image/png,image/jpeg,image/jpg,image/webp"
+              multiple={false}
             />
           </div>
 
           <button
+            type="button"
             onClick={handlePhotoUpload}
+            disabled={saving || !selectedImageFile}
             className="mt-4 bg-saffron-500 hover:bg-saffron-600 text-white px-5 py-2 rounded-xl shadow"
           >
-            Update Profile Image
+            {saving ? "Uploading..." : "Update Profile Image"}
           </button>
 
           <button
@@ -559,7 +656,16 @@ export default function ProfilePage() {
         {showCard && (
           <MembershipCard
             profile={{
-              photoUrl: preview || user?.photoUrl,
+              photoUrl:
+                preview ||
+                user?.photoUrl ||
+                user?.PhotoUrl ||
+                user?.profileImageUrl ||
+                user?.ProfileImageUrl ||
+                user?.profileImage ||
+                user?.ProfileImage ||
+                user?.avatarUrl ||
+                user?.AvatarUrl,
               fullName: `${formItem.firstName} ${formItem.lastName}`.trim(),
               presentCity: formItem.city,
               gotra: formItem.goutra,

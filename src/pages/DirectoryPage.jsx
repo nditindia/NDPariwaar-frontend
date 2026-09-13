@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import api from "../utils/apiClient";
-import { DIRECTORY_ENDPOINTS, MEMBER_ENDPOINTS } from "../config/api";
+import { BASE_URL, DIRECTORY_ENDPOINTS, MEMBER_ENDPOINTS } from "../config/api";
 import Professions from ".././components/Professions.json";
 
 
@@ -54,7 +54,7 @@ export default function DirectoryPage() {
     try {
       const params = {
         ...filters,
-       pageNumber,
+        pageNumber,
         pageSize: PAGE_SIZE,
       };
 
@@ -103,27 +103,51 @@ export default function DirectoryPage() {
         m.profession?.toLowerCase().includes(filters.profession.toLowerCase()))
     );
   });
-  
-const fetchUserFullDetails = async (userID) => {
+  const getProfileImageUrl = (data, fallback = "") => {
+    const imageData = data?.data || data || {};
+    const imagePath =
+      imageData.photoUrl ||
+      imageData.profileImageUrl ||
+      imageData.profileImage ||
+      imageData.profileimage ||
+      imageData.avatarUrl ||
+      fallback;
+
+    if (!imagePath || imagePath.startsWith("data:") || imagePath.startsWith("blob:")) {
+      return imagePath;
+    }
+
+    if (/^https?:\/\//i.test(imagePath)) {
+      return imagePath;
+    }
+
+    const normalizedPath = imagePath.replace(/\\/g, "/").replace(/^\/+/, "");
+    const backendOrigin = BASE_URL.replace(/\/api\/?$/, "");
+
+    return `${backendOrigin}/${normalizedPath}`;
+  };
+  const fetchUserFullDetails = async (userID) => {
     const res = await api.get(
       `${DIRECTORY_ENDPOINTS.userInfo}?profileUserId=${userID}`
     );
-   // console.log(res);
+    // console.log(res);
     setSelectedMember(res.data?.data);
   };
 
   function MemberCard({ member }) {
     const initials = getInitials(member.fullName);
+    const profileImageUrl = getProfileImageUrl(member);
 
     return (
-      <div onClick={() =>  fetchUserFullDetails(member.profileUserId)} className="bg-white rounded-xl shadow-md p-5 border border-saffron-100 hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-start gap-4">
-        {member.photoUrl ? (
-          <img src={member.photoUrl} alt={initials} className="w-14 h-14 rounded-full object-cover flex-shrink-0 border-2 border-saffron-300" />
-        ) : (
-          <div className="w-14 h-14 rounded-full bg-gradient-to-br from-saffron-400 to-gold flex items-center justify-center flex-shrink-0 text-white font-display font-bold text-lg">
-            {initials}
-          </div>
-        )}
+      <div onClick={() => fetchUserFullDetails(member.profileUserId)} className="bg-white rounded-xl shadow-md p-5 border border-saffron-100 hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-start gap-4">
+        {profileImageUrl
+          ? (
+            <img src={profileImageUrl} alt={`${member.fullName || "Member"} profile`} className="w-14 h-14 rounded-full object-cover flex-shrink-0 border-2 border-saffron-300" />
+          ) : (
+            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-saffron-400 to-gold flex items-center justify-center flex-shrink-0 text-white font-display font-bold text-lg">
+              {initials}
+            </div>
+          )}
         <div className="min-w-0">
           <h3 className="font-display font-bold text-gray-800 truncate">
             {member.fullName}
@@ -213,7 +237,7 @@ const fetchUserFullDetails = async (userID) => {
             {/* Pagination */}
             <div className="flex justify-center items-center gap-4 mt-8">
               <button
-              // disabled={page === 1}
+                // disabled={page === 1}
                 onClick={() => setpageNumber((p) => p - 1)}
                 className="px-3 py-1 border rounded disabled:opacity-50"
               >
@@ -225,7 +249,7 @@ const fetchUserFullDetails = async (userID) => {
               </span>
 
               <button
-               // disabled={page === totalPages || totalPages === 0}
+                // disabled={page === totalPages || totalPages === 0}
                 onClick={() => setpageNumber((p) => p + 1)}
                 className="px-3 py-1 border rounded disabled:opacity-50"
               >
@@ -256,11 +280,11 @@ const fetchUserFullDetails = async (userID) => {
 
                     {/* Profile Section */}
                     <div className="flex items-center gap-4 mb-4">
-                      {selectedMember.photoUrl ? (
+                      {getProfileImageUrl(selectedMember) ? (
                         <img
-                          src={selectedMember.photoUrl}
-                          alt=""
-                          className="w-16 h-16 rounded-full object-cover"
+                          src={getProfileImageUrl(selectedMember)}
+                          alt={`${selectedMember.fullName || "Member"} profile`}
+                          className="w-20 h-20 rounded-full object-cover border-2 border-saffron-300 shadow-sm"
                         />
                       ) : (
                         <div className="w-16 h-16 rounded-full bg-gradient-to-br from-saffron-400 to-gold flex items-center justify-center text-white font-bold text-lg">

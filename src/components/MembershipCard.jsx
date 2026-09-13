@@ -1,10 +1,12 @@
 import React, { useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { User, MapPin, Users, Briefcase, Phone, Download, X } from "lucide-react";
+import { BASE_URL } from "../config/api";
 
 export default function MembershipCard({ profile, onClose }) {
   const cardRef = useRef(null);
   const [downloading, setDownloading] = useState(false);
+  const profileImageUrl = getProfileImageUrl(profile);
 
   const handleDownload = async () => {
     if (!cardRef.current) return;
@@ -75,9 +77,9 @@ export default function MembershipCard({ profile, onClose }) {
               {/* User Photo */}
               <div className="shrink-0">
                 <div className="w-24 h-28 rounded-lg overflow-hidden border-2 border-gold bg-white shadow">
-                  {profile.photoUrl ? (
+                  {profileImageUrl ? (
                     <img
-                      src={profile.photoUrl}
+                      src={profileImageUrl}
                       alt={profile.fullName}
                       className="w-full h-full object-cover"
                       crossOrigin="anonymous"
@@ -122,6 +124,34 @@ export default function MembershipCard({ profile, onClose }) {
       </div>
     </div>
   );
+}
+
+function getProfileImageUrl(data) {
+  const imageData = data?.data || data || {};
+  const imagePath =
+    imageData.photoUrl ||
+    imageData.PhotoUrl ||
+    imageData.profileImageUrl ||
+    imageData.ProfileImageUrl ||
+    imageData.profileImage ||
+    imageData.ProfileImage ||
+    imageData.profileimage ||
+    imageData.Profileimage ||
+    imageData.avatarUrl ||
+    imageData.AvatarUrl;
+
+  if (!imagePath || imagePath.startsWith("data:") || imagePath.startsWith("blob:")) {
+    return imagePath;
+  }
+
+  if (/^https?:\/\//i.test(imagePath)) {
+    return imagePath;
+  }
+
+  const normalizedPath = imagePath.replace(/\\/g, "/").replace(/^\/+/, "");
+  const backendOrigin = BASE_URL.replace(/\/api\/?$/, "");
+
+  return `${backendOrigin}/${normalizedPath}`;
 }
 
 function DetailRow({ icon, label, value }) {

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import api from "../utils/apiClient";
 import { MAHASABHA_ENDPOINTS } from "../config/api";
+import { useAuth } from "../hooks/useAuth";
 const yuvaImge = "/Images/yuvaPrabal.jpg";
 const mahasabha = "/Images/MahasabhaRajeshJi.jpg";
 const mahilaMahasabha ="/Images/mahilaShital.jpg";
@@ -11,8 +12,8 @@ import varishth from ".././components/Varishtha.json";
 const MAHASABHA_TYPES = [
   {
     key: "mahasabha",
-    title: " Varishth Mahasabha",
-    subtitle: "वरिष्ठ महासभा",
+    title: " Varishth Mahasabha sangthan",
+    subtitle: "वरिष्ठ महासभा संगठन",
     description: "The central governing body of Narmadiya Brahmin Samaj",
     icon: `${mahasabha}`,
     gradient: "from-saffron-600 to-gold",
@@ -75,7 +76,7 @@ function TeamModal({ type, onClose }) {
 
   useEffect(() => {
     setLoading(true);
-    api.get(MAHASABHA_ENDPOINTS.detail(type.key))
+    api.get(MAHASABHA_ENDPOINTS.detail(type.key), { skipAuthRedirect: true })
       .then((r) => setTeam(r.data))
       .catch(() => setTeam(MOCK_TEAMS[type.key]))
       .finally(() => setLoading(false));
@@ -148,6 +149,7 @@ function TeamModal({ type, onClose }) {
 
 export default function MahasabhaPage() {
   const [selected, setSelected] = useState(null);
+  const { user } = useAuth();
 
   return (
     <div className="min-h-screen bg-cream">
@@ -165,7 +167,8 @@ export default function MahasabhaPage() {
           {MAHASABHA_TYPES.map((type) => (
             <button
               key={type.key}
-              onClick={() => setSelected(type)}
+              onClick={user ? () => setSelected(type) : undefined}
+              disabled={!user}
               className="group text-left"
             >
               <div className={`bg-gradient-to-br ${type.gradient} rounded-2xl p-8 text-white shadow-lg group-hover:shadow-2xl group-hover:-translate-y-1 transition-all duration-200`}>
@@ -176,9 +179,11 @@ export default function MahasabhaPage() {
                 <p className="font-devanagari text-xl mt-4">{type.subtitle}</p>
                 <h3 className="font-display text-2xl font-bold mt-1">{type.title}</h3>
                 <p className="font-body text-white/80 text-sm mt-2">{type.description}</p>
-                <div className="mt-6 flex items-center gap-1 font-body text-sm font-semibold text-white/90">
-                  View Team <span className="group-hover:translate-x-1 transition-transform">→</span>
-                </div>
+                {user && (
+                  <div className="mt-6 flex items-center gap-1 font-body text-sm font-semibold text-white/90">
+                    View Team <span className="group-hover:translate-x-1 transition-transform">→</span>
+                  </div>
+                )}
               </div>
             </button>
           ))}

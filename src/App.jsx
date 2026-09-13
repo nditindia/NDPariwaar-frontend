@@ -29,10 +29,12 @@ export default function App() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
 
+          {/* Public home page */}
+          <Route path="/" element={<HomePage />} />
+          <Route path="/mahasabha" element={<MahasabhaPage />} />
+
           {/* Protected routes */}
-          <Route path="/" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
           <Route path="/directory" element={<ProtectedRoute><DirectoryPage /></ProtectedRoute>} />
-          <Route path="/mahasabha" element={<ProtectedRoute><MahasabhaPage /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
           <Route path="/findjobs" element={<ProtectedRoute><FindJobs /></ProtectedRoute>} />
           <Route path="/matrimonial" element={<ProtectedRoute><Matrimonial /></ProtectedRoute>} />

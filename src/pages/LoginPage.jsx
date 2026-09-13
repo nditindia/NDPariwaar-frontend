@@ -37,7 +37,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(form.email, form.password);
-      navigate("/home");
+      navigate("/");
     } catch (err) {
       setError(
         err?.response?.data?.message || "Invalid credentials. Please try again."
