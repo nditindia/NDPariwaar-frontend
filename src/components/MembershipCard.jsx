@@ -1,7 +1,9 @@
 import React, { useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { User, MapPin, Users, Briefcase, Phone, Download, X } from "lucide-react";
-//const narmadaImage = "/Images/NarmadajiImage1.jpeg";
+
+const NARMADA_IMAGE = "/Images/NarmadajiImage1.jpeg";
+
 export default function MembershipCard({ profile, onClose }) {
   const cardRef = useRef(null);
   const [downloading, setDownloading] = useState(false);
@@ -72,7 +74,7 @@ export default function MembershipCard({ profile, onClose }) {
 
               <div className="absolute left-0 top-0">
                 <img
-                  src="/images/NarmadajiImage1.jpeg"
+                  src={NARMADA_IMAGE}
                   alt="Maa Narmada"
                   crossOrigin="anonymous"
                   className="

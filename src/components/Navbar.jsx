@@ -3,6 +3,18 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 const logo = "/Images/logo.jpg";
 import { jwtDecode } from "jwt-decode";
+import api from "../utils/apiClient";
+import { NavBar_ENDPOINTS, BASE_URL } from "../config/api";
+
+function getProfileImageUrl(imagePath) {
+  if (!imagePath || imagePath.trim().toLowerCase() === "string") return "";
+  if (imagePath.startsWith("data:") || imagePath.startsWith("blob:")) return imagePath;
+  if (/^https?:\/\//i.test(imagePath)) return imagePath;
+
+  const normalizedPath = imagePath.replace(/\\/g, "/").replace(/^\/+/, "");
+  const backendOrigin = BASE_URL.replace(/\/api\/?$/, "");
+  return `${backendOrigin}/${normalizedPath}`;
+}
 
 const NAV_LINKS = [
   { label: "Home", path: "/" },
@@ -10,35 +22,67 @@ const NAV_LINKS = [
   { label: "Mahasabha", path: "/mahasabha" },
   { label: "Find Jobs", path: "/findJobs" },
   { label: "Matrimonial", path: "/matrimonial" },
+  // { label: "Super Admin", path: "/superadmin" },
   { label: "My Profile", path: "/profile" },
   { label: "Contact Us", path: "/contactus" },
 
 ];
 
+const PUBLIC_NAV_LINKS = NAV_LINKS.filter((link) =>
+  ["/", "/mahasabha"].includes(link.path)
+);
+
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, loading, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [currentUserDetails, setCurrentUserDetails] = useState([])
+  const [currentUserDetails, setCurrentUserDetails] = useState(null)
   const handleLogout = async () => {
     await logout();
     navigate("/login");
   };
   useEffect(() => {
-    fetchUserDetailsUsingToken();
-  }, [])
+    if (loading) return;
+    if (!user) {
+      setCurrentUserDetails(null);
+      return;
+    }
 
-  const fetchUserDetailsUsingToken = () => {
+    fetchUserDetailsUsingToken();
+  }, [loading, user])
+
+  const fetchUserDetailsUsingToken = async () => {
 
     const token = localStorage.getItem("token");
-    if (token) {
-      const user = jwtDecode(token);
-     // console.log(user);
-      setCurrentUserDetails(user);
+    if (!token) return;
+    try {
+      const res = await api.get(
+        NavBar_ENDPOINTS.currentUser,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
+
+      setCurrentUserDetails(res.data?.data || res.data || {});
+    } catch (error) {
+      console.error("Unable to load current user details", error);
     }
   }
+
+  const profileImage =
+    currentUserDetails?.profileImageUrl ||
+    currentUserDetails?.ProfileImageUrl ||
+    currentUserDetails?.profileImage ||
+    currentUserDetails?.ProfileImage ||
+    currentUserDetails?.profileimage ||
+    currentUserDetails?.photoUrl ||
+    currentUserDetails?.PhotoUrl ||
+    currentUserDetails?.avatarUrl ||
+    currentUserDetails?.AvatarUrl;
   return (
     <nav className="bg-gradient-to-r from-saffron-700 via-saffron-600 to-gold sticky top-0 z-50 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -107,11 +151,11 @@ export default function Navbar() {
                 >
                   <img
                     src={
-                      currentUserDetails?.profileImage ||
+                      getProfileImageUrl(profileImage) ||
                       "https://cdn-icons-png.flaticon.com/512/149/149071.png"
                     }
                     alt="user"
-                    className="h-9 w-9 rounded-full border-2 border-white object-cover"
+                    className="h-9 w-9 rounded-full  bg-white border-2 border-white object-cover"
                   />
                 </div>
 
@@ -121,7 +165,7 @@ export default function Navbar() {
                     {/* User Info */}
                     <div className="px-4 py-3 border-b">
                       <p className="text-sm font-semibold text-gray-800">
-                        {currentUserDetails?.firstname}
+                        {currentUserDetails?.userName}
                       </p>
                       <p className="text-xs text-gray-500">
                         {currentUserDetails?.email}
@@ -141,21 +185,45 @@ export default function Navbar() {
             </div>
           )}
 
-          {/* Mobile hamburger */}
-          {user && (
-            <button
-              className="md:hidden text-cream"
-              onClick={() => setOpen(!open)}
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {open ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
+          {!user && (
+            <div className="hidden md:flex items-center gap-3">
+              {PUBLIC_NAV_LINKS.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`px-4 py-2 rounded-md text-sm font-body font-medium transition-all ${location.pathname === link.path
+                    ? "bg-cream text-saffron-700"
+                    : "text-cream hover:bg-saffron-800"
+                    }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link
+                to="/login"
+                className={`px-4 py-2 rounded-md text-sm font-body font-medium transition-all ${location.pathname === "/login"
+                  ? "bg-cream text-saffron-700"
+                  : "text-cream hover:bg-saffron-800"
+                  }`}
+              >
+                Login
+              </Link>
+            </div>
           )}
+
+          {/* Mobile hamburger */}
+          <button
+            className="md:hidden text-cream"
+            onClick={() => setOpen(!open)}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {open ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -181,6 +249,34 @@ export default function Navbar() {
           >
             Logout
           </button>
+        </div>
+      )}
+
+      {open && !user && (
+        <div className="md:hidden bg-saffron-800 px-4 pb-4 space-y-1">
+          {PUBLIC_NAV_LINKS.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              onClick={() => setOpen(false)}
+              className={`block px-4 py-2 rounded-md text-sm font-body font-medium ${location.pathname === link.path
+                ? "bg-cream text-saffron-700"
+                : "text-cream hover:bg-saffron-700"
+                }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            to="/login"
+            onClick={() => setOpen(false)}
+            className={`block px-4 py-2 rounded-md text-sm font-body font-medium ${location.pathname === "/login"
+              ? "bg-cream text-saffron-700"
+              : "text-cream hover:bg-saffron-700"
+              }`}
+          >
+            Login
+          </Link>
         </div>
       )}
     </nav>

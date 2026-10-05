@@ -4,8 +4,10 @@
 // ============================================================
 
 //export const BASE_URL = "https://jl5c6m8s-44321.inc1.devtunnels.ms/api"; // <-- CHANGE THIS
-  export const BASE_URL = "https://api.ndpariwaar.com/api";
-
+ 
+export const BASE_URL = "https://api.ndpariwaar.com/api";//producation
+  // export const BASE_URL = "http://156.67.104.185:8070/api"; // uAT
+// // <-- CHANGE THIS
 // Auth
 export const AUTH_ENDPOINTS = {
   login: `${BASE_URL}/auth/login`,
@@ -34,6 +36,10 @@ export const DIRECTORY_ENDPOINTS = {
 export const MAHASABHA_ENDPOINTS = {
   list: `${BASE_URL}/mahasabha`,           // GET  returns all types
   detail: (type) => `${BASE_URL}/mahasabha/${type}`, // GET  type: mahasabha | yuva | mahila
+};
+
+export const NavBar_ENDPOINTS = {
+  currentUser: `${BASE_URL}/dashboard/currentuserinfo`, // GET
 };
 
 // Events

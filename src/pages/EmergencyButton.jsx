@@ -16,7 +16,7 @@ const EmergencyButton = ({ onClick }) => {
     >
       <AlertTriangle size={24} />
       <span className="font-semibold hidden md:block">
-        Emergency
+        आपातकालीन नार्मदीय संकट मोचन
       </span>
     </button>
   );

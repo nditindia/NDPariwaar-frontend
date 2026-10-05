@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import api from "../utils/apiClient";
-import { DIRECTORY_ENDPOINTS, MEMBER_ENDPOINTS } from "../config/api";
+import { BASE_URL, DIRECTORY_ENDPOINTS } from "../config/api";
 import Professions from ".././components/Professions.json";
 // Hindi + English sorting
 const collator = new Intl.Collator(["hi-IN", "en-IN"], {
@@ -17,6 +17,69 @@ const normalize = (text = "") =>
     .toLowerCase()
     .normalize("NFC");
 
+const toStringArray = (value) => {
+  if (Array.isArray(value)) return value.map((item) => item ?? "");
+  return [value ?? ""];
+};
+
+const buildFilterPayload = (filterState, page, pageSize) => {
+  const payload = {
+    pageNumber: page,
+    pageSize,
+  };
+
+  const searchString = filterState.searchString?.trim();
+  if (searchString) {
+    payload.searchString = searchString;
+    payload.fullName = searchString;
+    payload.name = searchString;
+  }
+
+  const cityValue = filterState.city?.trim();
+  if (cityValue) payload.city = cityValue;
+
+  const professionValue = filterState.profession?.trim();
+  if (professionValue) payload.profession = professionValue;
+
+  return payload;
+};
+
+const matchesMemberFilters = (member, filterState) => {
+  const searchValue = normalize(filterState.searchString);
+  const cityValue = normalize(filterState.city);
+  const professionValue = normalize(filterState.profession);
+
+  const nameMatches =
+    !searchValue ||
+    toStringArray([
+      member?.fullName,
+      member?.name,
+      member?.displayName,
+      member?.full_name,
+    ]).some((value) => normalize(value).includes(searchValue));
+
+  const cityMatches =
+    !cityValue ||
+    toStringArray([
+      member?.city,
+      member?.presentCity,
+      member?.currentCity,
+      member?.location,
+      member?.district,
+    ]).some((value) => normalize(value).includes(cityValue));
+
+  const professionMatches =
+    !professionValue ||
+    toStringArray([
+      member?.profession,
+      member?.occupation,
+      member?.category,
+      member?.jobTitle,
+    ]).some((value) => normalize(value).includes(professionValue));
+
+  return nameMatches && cityMatches && professionMatches;
+};
+
 // ── Search filter fields — add more filters here easily ─────────────────────
 const FILTER_FIELDS = [
   { id: "searchString", label: "Name", type: "text", placeholder: "Search by name…" },
@@ -31,6 +94,34 @@ const getInitials = (fullName = "") => {
   if (words.length === 1) return words[0][0].toUpperCase()
 
   return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase();
+};
+
+const getProfileImageUrl = (data, fallback = "") => {
+  const imageData = data?.data || data || {};
+  const imagePath =
+    imageData.photoUrl ||
+    imageData.profileImageUrl ||
+    imageData.profileImage ||
+    imageData.profileimage ||
+    imageData.avatarUrl ||
+    fallback;
+
+  if (!imagePath || imagePath.trim().toLowerCase() === "string") {
+    return "";
+  }
+
+  if (imagePath.startsWith("data:") || imagePath.startsWith("blob:")) {
+    return imagePath;
+  }
+
+  if (/^https?:\/\//i.test(imagePath)) {
+    return imagePath;
+  }
+
+  const normalizedPath = imagePath.replace(/\\/g, "/").replace(/^\/+/, "");
+  const backendOrigin = BASE_URL.replace(/\/api\/?$/, "");
+
+  return `${backendOrigin}/${normalizedPath}`;
 };
 
 const COLORS = {
@@ -58,36 +149,33 @@ export default function DirectoryPage() {
   const [pageNumber, setpageNumber] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
   const PAGE_SIZE = 12;
+  const requestIdRef = useRef(0);
 
   const totalPages = Math.ceil(totalItems / PAGE_SIZE);
   const [selectedMember, setSelectedMember] = useState(null);
-  const fetchMembers = useCallback(async () => {
+  const fetchMembers = useCallback(async (nextFilters = filters, nextPageNumber = pageNumber) => {
+    const requestId = ++requestIdRef.current;
     setLoading(true);
 
     try {
-      const params = {
-        ...filters,
-       pageNumber,
-        pageSize: PAGE_SIZE,
-      };
+      const params = buildFilterPayload(nextFilters, nextPageNumber, PAGE_SIZE);
+      const res = await api.post(DIRECTORY_ENDPOINTS.allUsersProfiles, params);
+      const response = res.data?.data ?? res.data ?? {};
+      const list = Array.isArray(response?.data) ? response.data : Array.isArray(response) ? response : [];
 
-      const res = await api.post(
-        DIRECTORY_ENDPOINTS.allUsersProfiles,
-        params // ✅ correct
-      );
+      if (requestId !== requestIdRef.current) return;
 
-      const response = res.data?.data;
-
-      setMembers(response?.data || []);
-
-      if (response) {
-        setTotalItems(response.totalRecords);
-      }
+      setMembers(list);
+      setTotalItems(Number(response?.totalRecords ?? response?.total ?? list.length ?? 0));
     } catch (error) {
+      if (requestId !== requestIdRef.current) return;
       console.error(error);
       setMembers([]);
+      setTotalItems(0);
     } finally {
-      setLoading(false);
+      if (requestId === requestIdRef.current) {
+        setLoading(false);
+      }
     }
   }, [filters, pageNumber]);
 
@@ -111,25 +199,15 @@ export default function DirectoryPage() {
 };
 
   const handleClear = () => {
-    setFilters(Object.fromEntries(FILTER_FIELDS.map((f) => [f.id, ""])));
+    const resetFilters = Object.fromEntries(FILTER_FIELDS.map((f) => [f.id, ""]));
+    setFilters(resetFilters);
     setpageNumber(1);
+    fetchMembers(resetFilters, 1);
   };
 
-  // Client-side filter fallback (when using mock data)
-const displayed = [...members]
-  .filter((m) => {
-    return (
-      (!filters.searchString ||
-        normalize(m.fullName).includes(normalize(filters.searchString))) &&
-      (!filters.city ||
-        normalize(m.city ?? "").includes(normalize(filters.city))) &&
-      (!filters.profession ||
-        normalize(m.profession ?? "").includes(normalize(filters.profession)))
-    );
-  })
-  .sort((a, b) =>
-    collator.compare(a.fullName ?? "", b.fullName ?? "")
-  );
+  const displayed = [...members]
+    .filter((member) => matchesMemberFilters(member, filters))
+    .sort((a, b) => collator.compare(a.fullName ?? "", b.fullName ?? ""));
   
 const fetchUserFullDetails = async (userID) => {
     const res = await api.get(
@@ -141,11 +219,12 @@ const fetchUserFullDetails = async (userID) => {
 
   function MemberCard({ member }) {
     const initials = getInitials(member.fullName);
+    const profileImageUrl = getProfileImageUrl(member);
 
     return (
       <div onClick={() =>  fetchUserFullDetails(member.profileUserId)} className="bg-white rounded-xl shadow-md p-5 border border-saffron-100 hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-start gap-4">
-        {member.photoUrl ? (
-          <img src={member.photoUrl} alt={initials} className="w-14 h-14 rounded-full object-cover flex-shrink-0 border-2 border-saffron-300" />
+        {profileImageUrl ? (
+          <img src={profileImageUrl} alt={`${member.fullName || "Member"} profile`} className="w-14 h-14 rounded-full object-cover flex-shrink-0 border-2 border-saffron-300" />
         ) : (
           <div className="w-14 h-14 rounded-full bg-gradient-to-br from-saffron-400 to-gold flex items-center justify-center flex-shrink-0 text-white font-display font-bold text-lg">
             {initials}
@@ -224,10 +303,16 @@ const fetchUserFullDetails = async (userID) => {
 
         {/* Results */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[1, 2, 3, 4, 5, 6].map((x) => <div key={x} className="h-28 bg-gray-100 rounded-xl animate-pulse" />)}
+          <div className="space-y-4">
+            <div className="flex items-center justify-center gap-3 py-6 text-sm font-body text-gray-600">
+              <div className="h-5 w-5 border-2 border-saffron-500 border-t-transparent rounded-full animate-spin" />
+              Loading members...
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[1, 2, 3, 4, 5, 6].map((x) => <div key={x} className="h-28 bg-gray-100 rounded-xl animate-pulse" />)}
+            </div>
           </div>
-        ) : displayed.length === 0 ? (
+        ) : displayed.length === 0 && !loading ? (
           <div className="text-center py-16 font-body text-gray-500">
             No members found matching your search.
           </div>
@@ -235,7 +320,7 @@ const fetchUserFullDetails = async (userID) => {
           <>
             <p className="font-body text-sm text-gray-500 mb-3">{totalItems} member(s) found</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {displayed.map((m) => <MemberCard key={m.id} member={m} />)}
+              {displayed.map((m) => <MemberCard key={m.profileUserId} member={m} />)}
             </div>
             {/* Pagination */}
             <div className="flex justify-center items-center gap-4 mt-8">
@@ -283,11 +368,11 @@ const fetchUserFullDetails = async (userID) => {
 
                     {/* Profile Section */}
                     <div className="flex items-center gap-4 mb-4">
-                      {selectedMember.photoUrl ? (
+                      {getProfileImageUrl(selectedMember) ? (
                         <img
-                          src={selectedMember.photoUrl}
-                          alt=""
-                          className="w-16 h-16 rounded-full object-cover"
+                          src={getProfileImageUrl(selectedMember)}
+                          alt={`${selectedMember.fullName || "Member"} profile`}
+                          className="w-20 h-20 rounded-full object-cover border-2 border-saffron-300 shadow-sm"
                         />
                       ) : (
                         <div className="w-16 h-16 rounded-full bg-gradient-to-br from-saffron-400 to-gold flex items-center justify-center text-white font-bold text-lg">
