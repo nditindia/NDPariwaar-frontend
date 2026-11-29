@@ -79,7 +79,7 @@ const MOCK_BUSINESSES = [
   { id: 1, name: "Techrobbers", owner: "Mr. Raghav Billore", category: "IT/Software", city: "Indore", phone: "+91 9575586711" },
   { id: 2, name: "CareerMulya", owner: "Mr. Rohit Bhatt", category: "Carrer Guidence", city: "Indore", phone: "+91 7032659002" },
   { id: 3, name: "Chartered Accountancy Services", owner: " CA Utkarsh Sohni", category: "Chartered Accountant", city: "Indore", phone: "+91 9425046440" },
-  // { id: 4, name: "IT Solutions", owner: "Vivek Sharma", category: "Technology", city: "Indore", phone: "+91 9876543212" },
+  { id: 4, name: "Krishnaithub & Solution Pvt. Ltd.", owner: "Akshat Sharma", category: "IT/Software", city: "Indore", phone: "+91 7869761814" },
   // { id: 5, name: "Akshay Urjha", owner: "Akshay Sharma", category: "Solar & Company", city: "Indore", phone: "+91 9826017660" },
   { id: 5, name: "Pearl Eye Care Clinic", owner: "Dr. Garima Sohni", category: "Ophthalmologist", city: "Indore", phone: "+91 7389621159" },
 
